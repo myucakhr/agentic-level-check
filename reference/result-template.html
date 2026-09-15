@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Engineering 8段階 自己診断 — 結果</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: #F7F7F5;
+    color: #1A1A1A;
+    line-height: 1.6;
+  }
+  #card {
+    width: 1200px;
+    height: 675px;
+    box-sizing: border-box;
+    padding: 64px;
+    overflow: hidden;
+    background: #0F1F2E;
+    color: #FFFFFF;
+    position: relative;
+    margin: 40px auto;
+  }
+  #card .eyebrow {
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    margin-bottom: 8px;
+  }
+  #card .level-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+  #card .level-num {
+    font-size: 200px;
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+  }
+  #card .level-names {
+    padding-bottom: 28px;
+  }
+  #card .level-en {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  #card .level-ja {
+    font-size: 22px;
+    opacity: 0.8;
+    margin-top: 4px;
+  }
+  #card .summary {
+    font-size: 22px;
+    margin-bottom: 40px;
+    opacity: 0.95;
+  }
+  #card .progress {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+  #card .progress-cell {
+    flex: 1;
+    text-align: center;
+  }
+  #card .progress-bar {
+    height: 28px;
+    border: 2px solid rgba(255,255,255,0.45);
+    border-radius: 2px;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  #card .progress-bar.filled {
+    background: #FFFFFF;
+  }
+  #card .progress-bar.partial::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 50%;
+    background: #FFFFFF;
+  }
+  #card .progress-label {
+    font-size: 14px;
+    margin-top: 8px;
+    opacity: 0.7;
+  }
+  #card .meta-left {
+    position: absolute;
+    left: 64px;
+    bottom: 40px;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+  #card .meta-right {
+    position: absolute;
+    right: 64px;
+    bottom: 40px;
+    font-size: 14px;
+    opacity: 0.7;
+    text-align: right;
+  }
+  #evidence, #next, #share {
+    max-width: 1200px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+  }
+  #evidence h2, #next h2, #share h2 {
+    color: #2C5F7C;
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+  }
+  th, td {
+    border: 1px solid #D8D8D4;
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 15px;
+  }
+  th {
+    background: #E8EEF1;
+    color: #2C5F7C;
+    font-weight: 600;
+  }
+  .judge-met { color: #1B7A3D; font-weight: 600; }
+  .judge-partial { color: #A67C00; font-weight: 600; }
+  .judge-unmet { color: #6B6B6B; font-weight: 600; }
+  #next p {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  #next ul {
+    padding-left: 1.4em;
+  }
+  #next li {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  #share-text {
+    background: #FFFFFF;
+    border: 1px solid #D8D8D4;
+    padding: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 8px 20px;
+    background: #2C5F7C;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover { background: #234D64; }
+  #copy-status {
+    margin-left: 12px;
+    font-size: 14px;
+    color: #6B6B6B;
+  }
+  footer {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+    padding: 24px;
+    font-size: 13px;
+    color: #6B6B6B;
+    line-height: 1.8;
+    border-top: 1px solid #D8D8D4;
+  }
+  footer a { color: #2C5F7C; }
+</style>
+</head>
+<body>
+
+<section id="card">
+  <div class="eyebrow">Agentic Engineering Level</div>
+  <div class="level-row">
+    <div class="level-num">6</div>
+    <div class="level-names">
+      <div class="level-en">Harness Engineering</div>
+      <div class="level-ja">ハーネス設計</div>
+    </div>
+  </div>
+  <p class="summary">止める仕組みはある。無人で回す段階へ</p>
+  <div class="progress">
+    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">1</div></div>
+    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">2</div></div>
+    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">3</div></div>
+    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">4</div></div>
+    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">5</div></div>
+    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">6</div></div>
+    <div class="progress-cell"><div class="progress-bar partial"></div><div class="progress-label">7</div></div>
+    <div class="progress-cell"><div class="progress-bar"></div><div class="progress-label">8</div></div>
+  </div>
+  <div class="meta-left">#AgenticLevel</div>
+  <div class="meta-right">判定日 2026-09-15<br>判定ツール: Claude Code</div>
+</section>
+
+<section id="evidence">
+  <h2>根拠</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>レベル</th>
+        <th>判定</th>
+        <th>根拠</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1 Chat</td>
+        <td class="judge-met">満たした</td>
+        <td>日常的に AI チャットで設計・実装を相談している</td>
+      </tr>
+      <tr>
+        <td>2 Copilot</td>
+        <td class="judge-met">満たした</td>
+        <td>エディタ内補完とインライン編集を常用</td>
+      </tr>
+      <tr>
+        <td>3 Agent Loop</td>
+        <td class="judge-met">満たした</td>
+        <td>複数ファイルを跨ぐエージェント実行を日常運用</td>
+      </tr>
+      <tr>
+        <td>4 Custom Instructions</td>
+        <td class="judge-met">満たした</td>
+        <td>~/.claude/CLAUDE.md 154行・最終更新 2026-09-13</td>
+      </tr>
+      <tr>
+        <td>5 Tool Use</td>
+        <td class="judge-met">満たした</td>
+        <td>hooks 41本（PreToolUse 16・Stop 8）exit 2 で停止</td>
+      </tr>
+      <tr>
+        <td>6 Harness Engineering</td>
+        <td class="judge-met">満たした</td>
+        <td>スキル・ワークフロー・サブエージェントを体系化し、失敗時に人が介入できる停止点がある</td>
+      </tr>
+      <tr>
+        <td>7 Autopilot</td>
+        <td class="judge-partial">部分</td>
+        <td>~/Library/LaunchAgents/ に33ジョブ・直近30日のログあり（コード変更は無人化していない）</td>
+      </tr>
+      <tr>
+        <td>8 Fleet</td>
+        <td class="judge-unmet">未達</td>
+        <td>複数エージェントの並列協調・監視ダッシュボードは未構築</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="next">
+  <h2>次の一手</h2>
+  <p>現レベルのよくある停滞点: 人が見ていない時間の失敗が黙って本番に出る</p>
+  <ul>
+    <li>コード変更を伴うジョブに、失敗時の自動ロールバックまたは通知ゲートを付ける</li>
+    <li>無人実行の結果を翌朝レビューできるサマリログを日次で生成する</li>
+    <li>本番相当パスへの書き込みを、人が承認するまでブロックするガードを追加する</li>
+  </ul>
+</section>
+
+<section id="share">
+  <h2>Xでシェア</h2>
+  <pre id="share-text">私の Agentic Engineering レベルは 6（Harness Engineering）でした。あなたの環境も1コマンドで診断 → https://github.com/myucakhr/agentic-level-check #AgenticLevel by @osarupolice</pre>
+  <button onclick="copyShare()">コピー</button>
+  <span id="copy-status"></span>
+</section>
+
+<footer>
+  枠組み: Dennis Pilarinos "The 8 Levels of Agentic Engineering"（2026-04-29） https://getunblocked.com/blog/8-levels-of-agentic-engineering/<br>
+  診断プロンプト: 宮内章宏（@osarupolice） https://github.com/myucakhr/agentic-level-check
+</footer>
+
+<script>
+function copyShare() {
+  var text = document.getElementById("share-text").textContent;
+  var status = document.getElementById("copy-status");
+  if (!navigator.clipboard) {
+    status.textContent = "選択してコピーしてください";
+    return;
+  }
+  navigator.clipboard.writeText(text).then(function () {
+    status.textContent = "コピーしました";
+  }).catch(function () {
+    status.textContent = "選択してコピーしてください";
+  });
+}
+</script>
+</body>
+</html>
