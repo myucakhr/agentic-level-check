@@ -79,7 +79,10 @@
 
   /* 中央: レーダー / 右: 進捗リング */
   #card .radar { position: absolute; left: 465px; top: 171px; }
-  #card .ring  { position: absolute; right: 46px; top: 259px; }
+  #card .ring  { position: absolute; right: 46px; top: 259px; width: 210px; height: 210px; }
+  #card .ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #card .ring-num .n { font-size: 96px; font-weight: 800; color: #1a5276; line-height: 1; }
+  #card .ring-num .d { font-size: 16px; color: #888; margin-top: 4px; }
 
   /* 左下: 帯 */
   #card .cta {
@@ -257,10 +260,8 @@
       <path d="M 44.98 40.64 A 88 88 0 0 1 71.32 23.70"     fill="none" stroke="#1a5276" stroke-width="14"/>
       <path d="M 71.32 23.70 A 88 88 0 0 1 101.93 17.05"    fill="none" stroke="#eaf2f8" stroke-width="14"/>
 
-      <text x="105" y="122" text-anchor="middle" font-size="96" font-weight="800" fill="#1a5276">7</text>
-      <text x="105" y="150" text-anchor="middle" font-size="16" fill="#888">/ 8</text>
-
     </svg>
+    <div class="ring-num"><div class="n">7</div><div class="d">/ 8</div></div>
   </div>
 
   <div class="cta">あなたの環境も1コマンドで診断</div>
