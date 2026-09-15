@@ -1,185 +1,206 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic Engineering Level 7 — 診断結果</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Engineering 8段階診断 結果</title>
 <style>
-  :root{
-    --bg:#0e1117; --ink:#e8edf4; --muted:#96a2b4; --line:#242c38;
-    --fill:#5eead4; --half:#2f6f68; --empty:#222b36; --accent:#7dd3fc;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;background:#f3f5f8;color:#1b2330;
-    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
-    line-height:1.8;-webkit-font-smoothing:antialiased;}
-  main{max-width:1200px;margin:0 auto;padding:40px 24px 80px;}
-
-  /* ---------- card ---------- */
-  #card{
-    width:1200px;height:675px;background:var(--bg);color:var(--ink);
-    padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between;
-    position:relative;overflow:hidden;margin:0 auto 56px;border-radius:4px;
-  }
-  #card .eyebrow{font-size:20px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin:0;}
-  #card .num{font-size:220px;line-height:.92;font-weight:800;margin:24px 0 0;letter-spacing:-.04em;}
-  #card .num small{font-size:44px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:16px;}
-  #card .lvname{font-size:38px;font-weight:700;margin:12px 0 2px;}
-  #card .lvja{font-size:24px;color:var(--accent);margin:0;}
-  #card .summary{font-size:28px;margin:28px 0 0;color:#cfd8e6;}
-  #card .bars{display:flex;gap:10px;margin:0 0 20px;}
-  #card .bar{width:132px;height:14px;background:var(--empty);border-radius:7px;overflow:hidden;position:relative;}
-  #card .bar.on{background:var(--fill);}
-  #card .bar.half::after{content:"";position:absolute;inset:0 50% 0 0;background:var(--half);border-radius:7px 0 0 7px;}
-  #card .barlabels{display:flex;gap:10px;margin:8px 0 0;}
-  #card .barlabels span{width:132px;font-size:15px;color:var(--muted);}
-  #card .meta{display:flex;justify-content:space-between;align-items:flex-end;font-size:17px;color:var(--muted);}
-  #card .tag{font-size:22px;color:var(--fill);font-weight:700;letter-spacing:.04em;}
-
-  /* ---------- sections ---------- */
-  section.block{background:#fff;border:1px solid #dfe4ec;border-radius:6px;padding:32px 36px;margin:0 0 28px;}
-  h2{font-size:21px;margin:0 0 20px;padding-bottom:12px;border-bottom:2px solid #1b2330;}
-  table{width:100%;border-collapse:collapse;font-size:15px;}
-  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e6eaf1;vertical-align:top;}
-  th{background:#f7f9fc;font-size:14px;color:#475063;white-space:nowrap;}
-  td.lv{white-space:nowrap;font-weight:600;width:230px;}
-  td.jd{white-space:nowrap;width:96px;font-weight:700;}
-  .ok{color:#0f7a5f;} .part{color:#a56a00;} .ng{color:#9aa3b2;}
-  code{background:#f1f4f9;padding:1px 6px;border-radius:3px;font-size:13px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  body{margin:0;padding:32px;background:#f4f6f7;color:#232629;
+       font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+       font-size:15px;line-height:1.75;}
+  .wrap{max-width:1200px;margin:0 auto;}
+  #card{position:relative;width:1200px;height:630px;background:#fff;border:1px solid #cfd8dc;
+        border-radius:16px;padding:48px;box-sizing:border-box;overflow:hidden;}
+  section{margin-bottom:40px;}
+  h2{font-size:21px;color:#1a5276;border-left:5px solid #1a5276;padding-left:12px;margin:0 0 18px;}
+  table{border-collapse:collapse;width:100%;background:#fff;}
+  th,td{border:1px solid #cfd8dc;padding:10px 12px;text-align:left;vertical-align:top;font-size:14px;}
+  th{background:#eef3f7;font-weight:700;}
+  .note{background:#eaf2f8;border-radius:7px;padding:14px 18px;margin:0 0 16px;}
   ul{margin:0;padding-left:1.3em;}
-  li{margin-bottom:8px;}
-  .stall{background:#fff8e8;border-left:4px solid #e0a11c;padding:16px 20px;margin:0 0 24px;}
-  .stall strong{display:block;margin-bottom:6px;}
-  #share .box{background:#0e1117;color:#e8edf4;padding:20px 24px;border-radius:6px;
-    font-size:15px;line-height:1.9;word-break:break-all;}
-  button{margin-top:16px;background:#1b2330;color:#fff;border:0;border-radius:5px;
-    padding:12px 24px;font-size:15px;cursor:pointer;font-family:inherit;}
-  button:hover{background:#39445a;}
-  footer{font-size:13px;color:#6b7486;line-height:2;border-top:1px solid #dfe4ec;padding-top:20px;}
-  footer a{color:#3b6ea5;}
+  li{margin-bottom:6px;}
+  a.btn{display:inline-block;background:#1a5276;color:#fff;text-decoration:none;
+        border-radius:9px;padding:12px 26px;font-weight:700;font-size:15px;}
+  footer{color:#9aa7b3;font-size:13px;line-height:1.9;}
+  footer a{color:#9aa7b3;}
+  .sub{color:#555;}
+  .cap{color:#888;}
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
 
 <section id="card">
-  <div>
-    <p class="eyebrow">Agentic Engineering Level</p>
-    <p class="num">7<small>/ 8</small></p>
-    <p class="lvname">Background Agents</p>
-    <p class="lvja">無人実行 — 人が見ていない時間にエージェントが走る</p>
-    <p class="summary">無人で毎日回る。足りないのは相互検証。</p>
+  <!-- 左上 -->
+  <div style="position:absolute;left:48px;top:44px;">
+    <div style="color:#1a5276;font-weight:700;font-size:20px;">Agentic Engineering 8段階診断</div>
+    <div style="color:#888;font-size:14px;margin-top:4px;">github.com/myucakhr/agentic-level-check</div>
   </div>
-  <div>
-    <div class="bars">
-      <div class="bar on"></div><div class="bar on"></div><div class="bar on"></div><div class="bar on"></div>
-      <div class="bar on"></div><div class="bar on"></div><div class="bar on"></div><div class="bar half"></div>
+
+  <!-- 右上 ランク -->
+  <div style="position:absolute;right:48px;top:44px;width:205px;background:#eaf2f8;border-radius:14px;padding:14px 0 16px;text-align:center;box-sizing:border-box;">
+    <div style="color:#555;font-size:12px;">エンジニアランク</div>
+    <div style="color:#1a5276;font-weight:800;font-size:56px;line-height:1.1;">A</div>
+    <div style="color:#1a5276;font-weight:700;font-size:18px;">無人化</div>
+  </div>
+
+  <!-- 左中央 レベル -->
+  <div style="position:absolute;left:48px;top:138px;width:460px;">
+    <div style="color:#1a5276;font-weight:800;font-size:82px;line-height:1.0;">レベル 7</div>
+    <div style="color:#232629;font-weight:700;font-size:26px;margin-top:14px;">Background Agents</div>
+    <div style="color:#555;font-size:16px;margin-top:2px;">無人実行</div>
+    <div style="color:#232629;font-size:16px;margin-top:10px;">夜間も人なしで走り、成果が残る</div>
+  </div>
+
+  <!-- チップ 2×2 -->
+  <div style="position:absolute;left:48px;top:392px;width:370px;">
+    <div style="display:flex;gap:10px;margin-bottom:10px;">
+      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
+        <div style="color:#555;font-size:12px;">文脈設計</div>
+        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
+      </div>
+      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
+        <div style="color:#555;font-size:12px;">積み上げ</div>
+        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
+      </div>
     </div>
-    <div class="barlabels">
-      <span>1 Tab</span><span>2 Agent IDE</span><span>3 Context</span><span>4 Compounding</span>
-      <span>5 MCP</span><span>6 Harness</span><span>7 Background</span><span>8 Teams（部分）</span>
+    <div style="display:flex;gap:10px;">
+      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
+        <div style="color:#555;font-size:12px;">ハーネス</div>
+        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
+      </div>
+      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
+        <div style="color:#555;font-size:12px;">無人化</div>
+        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
+      </div>
     </div>
-    <div class="meta" style="margin-top:26px;">
-      <span>判定日 2026-09-15 ／ 判定ツール: Claude Code (Opus 5) による環境実測</span>
-      <span class="tag">#AgenticLevel</span>
-    </div>
+  </div>
+
+  <!-- 中央 レーダー -->
+  <div style="position:absolute;left:498px;top:128px;">
+    <svg width="380" height="370" viewBox="0 0 380 370" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="190,158 209.05,169 209.05,191 190,202 170.95,191 170.95,169" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,136 228.10,158 228.10,202 190,224 151.90,202 151.90,158" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,114 247.16,147 247.16,213 190,246 132.84,213 132.84,147" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,92 266.21,136 266.21,224 190,268 113.79,224 113.79,136" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,70 285.26,125 285.26,235 190,290 94.74,235 94.74,125" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <line x1="190" y1="180" x2="190" y2="70" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="180" x2="285.26" y2="125" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="180" x2="285.26" y2="235" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="180" x2="190" y2="290" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="180" x2="94.74" y2="235" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="180" x2="94.74" y2="125" stroke="#cfd8dc" stroke-width="1"/>
+      <polygon points="190,70 285.26,125 285.26,235 190,268 113.79,224 132.84,147"
+               fill="#1a5276" fill-opacity="0.22" stroke="#1a5276" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="190" cy="70" r="4" fill="#1a5276"/>
+      <circle cx="285.26" cy="125" r="4" fill="#1a5276"/>
+      <circle cx="285.26" cy="235" r="4" fill="#1a5276"/>
+      <circle cx="190" cy="268" r="4" fill="#1a5276"/>
+      <circle cx="113.79" cy="224" r="4" fill="#1a5276"/>
+      <circle cx="132.84" cy="147" r="4" fill="#1a5276"/>
+      <g font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="15" font-weight="700" fill="#232629">
+        <text x="190" y="50" text-anchor="middle">文脈設計</text>
+        <text x="376" y="116" text-anchor="end">積み上げ</text>
+        <text x="376" y="254" text-anchor="end">外部接続</text>
+        <text x="190" y="318" text-anchor="middle">ハーネス</text>
+        <text x="4" y="254" text-anchor="start">無人化</text>
+        <text x="4" y="116" text-anchor="start">協調</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 右 進捗リング -->
+  <div style="position:absolute;left:942px;top:206px;">
+    <svg width="210" height="210" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke-width="20" stroke-linecap="butt">
+        <path d="M108.07 17.05 A88 88 0 0 1 165.01 40.64" stroke="#1a5276"/>
+        <path d="M169.36 44.99 A88 88 0 0 1 192.95 101.93" stroke="#1a5276"/>
+        <path d="M192.95 108.07 A88 88 0 0 1 169.36 165.01" stroke="#1a5276"/>
+        <path d="M165.01 169.36 A88 88 0 0 1 108.07 192.95" stroke="#1a5276"/>
+        <path d="M101.93 192.95 A88 88 0 0 1 44.99 169.36" stroke="#1a5276"/>
+        <path d="M40.64 165.01 A88 88 0 0 1 17.05 108.07" stroke="#1a5276"/>
+        <path d="M17.05 101.93 A88 88 0 0 1 40.64 44.99" stroke="#1a5276"/>
+        <path d="M44.99 40.64 A88 88 0 0 1 71.32 23.70" stroke="#1a5276"/>
+        <path d="M71.32 23.70 A88 88 0 0 1 101.93 17.05" stroke="#e1e7ec"/>
+      </g>
+      <text x="105" y="118" text-anchor="middle" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="96" font-weight="800" fill="#1a5276">7</text>
+      <text x="105" y="152" text-anchor="middle" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="18" fill="#888">/ 8</text>
+    </svg>
+  </div>
+
+  <!-- 左下 帯 -->
+  <div style="position:absolute;left:48px;top:512px;background:#1a5276;color:#fff;border-radius:9px;padding:10px 22px;font-size:16px;font-weight:700;">
+    あなたの環境も1コマンドで診断
+  </div>
+
+  <!-- 最下部 -->
+  <div style="position:absolute;left:48px;top:574px;color:#9aa7b3;font-size:13px;">
+    判定日 2026-09-15 ・ 判定ツール Claude Code ・ #AgenticLevel
   </div>
 </section>
 
-<section class="block" id="evidence">
-  <h2>根拠（この環境を実際に読んで確認したもの）</h2>
+<section id="evidence">
+  <h2>根拠</h2>
   <table>
-    <thead>
-      <tr><th>レベル</th><th>判定</th><th>根拠（パス・数値）</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="lv">1 Tab Complete<br>補完</td>
-        <td class="jd ok">満たした</td>
-        <td>エージェント型 CLI を常用（下記レベル2）。加えて <code>~/.cursor/extensions</code> と <code>~/.cursor/cli-config.json</code> が存在し Cursor を導入済み。</td>
-      </tr>
-      <tr>
-        <td class="lv">2 Agent IDE<br>対話型エージェント</td>
-        <td class="jd ok">満たした</td>
-        <td><code>~/.claude/projects</code> の直近30日セッション 1,081件（全1,086件）、最新 2026-09-15。<code>~/.codex/sessions</code> は30日で 2,293ファイル（全3,868）。基準の5件を3桁上回る。</td>
-      </tr>
-      <tr>
-        <td class="lv">3 Context Engineering<br>文脈設計</td>
-        <td class="jd ok">満たした</td>
-        <td><code>./CLAUDE.md</code> 168行（更新 2026-09-09）、<code>./AGENTS.md</code> 105行（09-08）、<code>./.agent/AGENTS.md</code> 176行（08-22）、<code>~/.claude/CLAUDE.md</code> 154行（08-28）、<code>~/.codex/AGENTS.md</code> 16行。<br>汎用テンプレではない。同期ゾーンで壊れるものの扱い、venv の探索順、特定 API 経路の廃止宣言など、この環境でしか成立しない記述が本文の大半を占める。</td>
-      </tr>
-      <tr>
-        <td class="lv">4 Compounding Engineering<br>積み上げ</td>
-        <td class="jd ok">満たした</td>
-        <td><code>./.claude/skills/</code> に <code>SKILL.md</code> 105本（ディレクトリ109）、<code>./.agent/workflows/</code> 22本、<code>./.agent/references/</code> 6本、<code>./.claude/agents/</code> 3本。基準の3つに対し2桁多い。<br>経験由来の日付つき記述あり: ルール3ファイルから「2026-08-22 の使用状況分析で実測」「2026-07-04 退役」「2026-08-16 変更」等を検出。日付＋実測/失敗/ハマりを含むスキルは 13本。</td>
-      </tr>
-      <tr>
-        <td class="lv">5 MCP and Skills<br>外部ツール接続</td>
-        <td class="jd ok">満たした</td>
-        <td>設定: <code>~/.claude.json</code> に8サーバー、<code>~/.codex/config.toml</code> に9、<code>~/.cursor/mcp.json</code> に2、<code>~/.gemini/settings.json</code> に4。<br>実呼び出しも確認: セッション履歴に Slack 検索22回、メール検索18回、会計 API 12回、ブラウザ操作、広告データ取得などのツール名が残る。Codex 側は会計 API の GET だけで448回。設定だけの飾りではない。</td>
-      </tr>
-      <tr>
-        <td class="lv">6 Harness Engineering<br>止める仕組み</td>
-        <td class="jd ok">満たした</td>
-        <td><code>~/.claude/settings.json</code> に hook を14イベント・計52本登録（PreToolUse 16／Stop 8／UserPromptSubmit 7／PostToolUse 5／SessionStart 5 ほか）。<code>~/.claude/hooks/</code> に41ファイル、うち <code>exit 2</code>（ブロック）を実装したものが18本（.bak 2本を除く）。<br>通知だけではなく実際に止める設計。大量削除の遮断、特定ディレクトリでの git 初期化の遮断、秘密ファイル書き込みの遮断、完了宣言前の検証強制などが実装されている。CI 側は <code>80_system/marker</code> と <code>80_system/ms-agent-hackathon</code> にテスト workflow があるが、これはハーネスの主役ではなく補助。</td>
-      </tr>
-      <tr>
-        <td class="lv">7 Background Agents<br>無人実行</td>
-        <td class="jd ok">満たした</td>
-        <td>定義: <code>~/Library/LaunchAgents/</code> に46 plist、<code>launchctl list</code> で30ジョブがロード済み（日次・週次・月次パイプライン、各種収集、健全性監視など）。cron は 2026-09-09 に launchd へ移管済みでコメント1行のみ。<br>実行ログ: <code>~/マイドライブ/30_smartflow/dev/jibun-ai/logs/</code> の複数ログが 2026-09-15 更新。<code>~/.local/state/smartflow/launchd_status/</code> に26ジョブの状態 JSON。git は直近30日で73コミット、うち66件が無人パイプラインの自動コミット（最新 2026-09-15）。定義だけでなく走った証拠がある。</td>
-      </tr>
-      <tr>
-        <td class="lv">8 Autonomous Agent Teams<br>自律チーム</td>
-        <td class="jd part">部分</td>
-        <td>あるもの: セッション履歴にサブエージェント起動 366件。無人パイプライン内から LLM を呼ぶスクリプトが5本以上（メモ解析、会話分析、タスク抽出、セッション要約）。別 CLI へ処理を委譲する共通ラッパー <code>30_smartflow/dev/cursor-exec/cursor-exec.sh</code> が整備済み。<br>足りないもの: 直近30日のマージコミットは0件。GitHub Actions の <code>schedule:</code> は <code>jibun-ai</code> の auto_news_pipeline でコメントアウト済み、create_daily_note は <code>workflow_dispatch</code> のみ。生成物を別エージェントが審査して通す経路がなく、自動コミットは main へ直行している。委譲は366件とも人の着手指示が起点で、レビュー役との往復で自走した形跡はない。</td>
-      </tr>
-    </tbody>
+    <tr><th style="width:230px;">レベル</th><th style="width:96px;">判定</th><th>根拠</th></tr>
+    <tr>
+      <td>1 Tab Complete（補完）</td><td>満たした</td>
+      <td>エージェント型CLIが3系統稼働（Claude Code / Codex CLI / Cursor）。<code>~/.cursor/</code> に mcp.json・hooks.json・chats が実在。</td>
+    </tr>
+    <tr>
+      <td>2 Agent IDE（対話型エージェント）</td><td>満たした</td>
+      <td>直近30日のセッションログが <code>~/.claude/projects/</code> に1,096件、<code>~/.codex/sessions/</code> に2,296件。<br>基準の5件を3桁上回る。</td>
+    </tr>
+    <tr>
+      <td>3 Context Engineering（文脈設計）</td><td>満たした</td>
+      <td><code>./CLAUDE.md</code> 168行（2026-09-09更新）、<code>~/.claude/CLAUDE.md</code> 154行（2026-08-28）、<code>./.agent/AGENTS.md</code> 176行（2026-08-22）、<code>~/.codex/AGENTS.md</code>、<code>./.cursor/rules/office-files.mdc</code>。<br>汎用テンプレではなく「同期がsymlinkと.gitを壊すので実体配置する」等の固有事情を記述。</td>
+    </tr>
+    <tr>
+      <td>4 Compounding Engineering（積み上げ）</td><td>満たした</td>
+      <td>スキル110件（<code>~/.claude/skills/</code>・最新は2026-09-15更新）、ワークフロー22件、サブエージェント定義3件。<br>「2026-08-22の使用状況分析で実測」「2026-07-17 本人の指示」など、失敗と実測から書き足した日付つき記述をルール内に確認。</td>
+    </tr>
+    <tr>
+      <td>5 MCP and Skills（外部ツール接続）</td><td>満たした</td>
+      <td>MCPサーバー設定はClaude Code 8件・Codex 9件・Cursor 2件・Gemini 4件。<br>直近30日で719セッションに <code>mcp__</code> 呼び出し。直近14日の内訳は playwright 187回・freee 144回・claude.ai系 88回・taskflow 37回ほか。</td>
+    </tr>
+    <tr>
+      <td>6 Harness Engineering（ハーネス）</td><td>満たした</td>
+      <td><code>~/.claude/hooks/</code> に exit 2 で作業を止めるガードが16本（環境変数書き込み・大量削除・素の .git 作成・未検証での完了宣言などを実際にブロック）。settings.json の登録は PreToolUse 16本・Stop 8本・UserPromptSubmit 7本。<br>ガード自身の自動テスト（<code>test_*.py</code>）と、無人実行側の「全STEP PASSまで再試行」ループも確認。</td>
+    </tr>
+    <tr>
+      <td>7 Background Agents（無人実行）</td><td>満たした</td>
+      <td>launchd定義46件・稼働28件。毎朝6:00の日次AIジョブが Claude Code をヘッドレス起動し、2026-09-15 06:18 に exit=0 で完走（所要1,086秒）。<br>ログ63本が直近30日に更新。無人ジョブ由来のコミット（日次パイプライン・週次レポート）がリポジトリに残っている。</td>
+    </tr>
+    <tr>
+      <td>8 Autonomous Agent Teams（自律チーム）</td><td>部分</td>
+      <td>協調の材料はある: Stop時に別モデル（Gemini）が文書を自動校正、<code>cursor-exec</code> 経由の別モデル委譲が直近30日で200回超、サブエージェント起動が直近14日で約280回。<br>だが無人でマージされた成果がゼロ。直近30日のマージコミット0件、マージ済みPRは2026-05-14が最後、主要リポジトリにブランチ保護なし。</td>
+    </tr>
   </table>
 </section>
 
-<section class="block" id="next">
-  <h2>現在地の停滞点と、レベル8に足りないもの</h2>
-
-  <div class="stall">
-    <strong>レベル7でよく止まるところ: 失敗が黙って本番に出る</strong>
-    30ジョブが無人で走り、生成物がそのまま main にコミットされていく。誰も見ていないので、壊れたときに気づくのは「出力がおかしい」と人間が感じた日になる。健全性チェックの仕組みは入っているが、それが見張るのは「ジョブが動いたか」であって「出したものが正しいか」ではない。動作の生存確認と、中身の正しさの検証は別物で、レベル7で止まる環境はたいてい前者だけを持っている。稼働本数が増えるほど、黙って劣化する面も増える。
+<section id="next">
+  <h2>次の一手</h2>
+  <div class="note">
+    よくある停滞点: 人が見ていない時間に動くぶん、失敗が黙って本番に出る。日次ジョブが「動いた」ことと「正しい結果を出した」ことは別で、exit 0 のまま中身が空でも誰も気づかない。ここは沈黙故障の検知を足すところまでで止まりやすい。
   </div>
-
   <ul>
-    <li><strong>生成物を審査する第二のエージェントがいない。</strong> 無人パイプラインが書いたレポートやタスク登録を、別モデルが基準に照らして通す／差し戻す経路を作る。委譲ラッパー（cursor-exec）はすでにあるので、実装ではなく「誰が何を根拠に落とすか」の基準づくりが本体。</li>
-    <li><strong>成果が main へ直行していて、止める場所がない。</strong> 直近30日のマージコミットは0件。無人の生成物をブランチか PR に載せ、テスト・lint・レビューエージェントを通過したものだけが入る形にする。レベル6の hook は人の手元を止めるが、無人実行の出口には効いていない。</li>
-    <li><strong>起点がまだ全部人間。</strong> サブエージェント366件はすべて人の着手指示から始まっている。issue や検知イベントから実装エージェントが自分で動き出す入口が要る。Actions の <code>schedule:</code> はコメントアウトされたままなので、まず1本だけ生かして、失敗しても被害が出ない範囲で無人の起点を試すのが小さい一歩になる。</li>
+    <li>無人でマージされた成果が直近30日でゼロ（マージコミット0件・直近PRは2026-05-14）。まず1リポジトリでPR経由の運用に切り替える。</li>
+    <li>レビュー役が生成物を落とせない。Gemini校正はバックグラウンドで走るだけで、差し戻しも停止もしない。</li>
+    <li>ブランチ保護が未設定で、CIのテスト失敗がマージを止めない（makkuroにCIはあるが保護ルールなし）。</li>
   </ul>
 </section>
 
-<section class="block" id="share">
-  <h2>シェア</h2>
-  <div class="box" id="sharetext">私の Agentic Engineering レベルは 7（Background Agents）でした。あなたの環境も1コマンドで診断 → https://github.com/myucakhr/agentic-level-check #AgenticLevel by @osarupolice</div>
-  <button id="copybtn" type="button">コピーする</button>
+<section id="share">
+  <h2>Xでシェア</h2>
+  <p><a class="btn" href="https://x.com/intent/post?text=%E7%A7%81%E3%81%AE%20Agentic%20Engineering%20%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AF%207%EF%BC%88Background%20Agents%EF%BC%89%E3%81%A7%E3%81%97%E3%81%9F%E3%80%82%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E7%92%B0%E5%A2%83%E3%82%821%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A7%E8%A8%BA%E6%96%AD%20%23AgenticLevel%20by%20%40osarupolice&amp;url=https%3A%2F%2Fagentic-level-check.myucakhr.workers.dev%2Fr%3Fl%3D7%26rk%3DA%26v%3D5%2C5%2C5%2C4%2C4%2C3%26t%3Dcc%26d%3D2026-09-15%26p%3D1" target="_blank" rel="noopener">Xでシェアする</a></p>
+  <p class="cap">投稿にはこのカードが自動で付きます</p>
 </section>
 
 <footer>
-  枠組みの出典: Dennis Pilarinos "The 8 Levels of Agentic Engineering"（2026-04-29）<a href="https://getunblocked.com/blog/8-levels-of-agentic-engineering/">https://getunblocked.com/blog/8-levels-of-agentic-engineering/</a><br>
-  診断プロンプト: 宮内章宏（@osarupolice）<a href="https://github.com/myucakhr/agentic-level-check">https://github.com/myucakhr/agentic-level-check</a>
+  枠組みの出典：Bassim Eledath "The 8 Levels of Agentic Engineering"（2026-03-10）<a href="https://www.bassimeledath.com/blog/levels-of-agentic-engineering">https://www.bassimeledath.com/blog/levels-of-agentic-engineering</a><br>
+  診断プロンプト：@osarupolice <a href="https://github.com/myucakhr/agentic-level-check">https://github.com/myucakhr/agentic-level-check</a>
 </footer>
 
-</main>
-<script>
-document.getElementById('copybtn').addEventListener('click', function () {
-  var t = document.getElementById('sharetext').textContent;
-  var btn = this;
-  function done(){ btn.textContent = 'コピーしました'; setTimeout(function(){ btn.textContent = 'コピーする'; }, 1800); }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(t).then(done, fallback);
-  } else { fallback(); }
-  function fallback(){
-    var ta = document.createElement('textarea');
-    ta.value = t; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '手動でコピーしてください'; }
-    document.body.removeChild(ta);
-  }
-});
-</script>
+</div>
 </body>
 </html>
