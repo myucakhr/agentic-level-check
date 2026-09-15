@@ -5,302 +5,360 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agentic Engineering 8段階 自己診断 — 結果</title>
 <style>
+  /* ===========================================================
+     色はこの7つだけを使う（他の色を足さない）
+       navy        #1a5276  見出し・数字・塗り・帯
+       薄navy      #eaf2f8  バッジ背景・注記背景
+       見出しセル  #eef3f7  表のヘッダ
+       グレー      #f4f6f7  チップ背景・ページ背景
+       ボーダー    #cfd8dc  表の罫線・カードの枠・レーダーの軸線
+       薄ボーダー  #e1e7ec  レーダーの目盛り・フッターの線
+       文字        #232629 / サブ #555 / 注釈 #888 / フッター #9aa7b3 / 白 #fff
+     =========================================================== */
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
-    font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
-    background: #F7F7F5;
-    color: #1A1A1A;
+    font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    background: #f4f6f7;
+    color: #232629;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
+
+  svg text {
+    font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  }
+
+  /* ===========================================================
+     1枚目: Xに貼るカード（1200 x 630 固定）
+     根拠のパス・件数・数値は載せない。位置は全て絶対配置で決める。
+     =========================================================== */
   #card {
-    width: 1200px;
-    height: 675px;
-    box-sizing: border-box;
-    padding: 64px;
-    overflow: hidden;
-    background: #0F1F2E;
-    color: #FFFFFF;
     position: relative;
+    width: 1200px;
+    height: 630px;
+    padding: 48px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #cfd8dc;
+    border-radius: 16px;
     margin: 40px auto;
   }
-  #card .eyebrow {
-    font-size: 18px;
-    letter-spacing: 0.08em;
-    opacity: 0.85;
-    margin-bottom: 8px;
+
+  /* 左上 */
+  #card .brand { position: absolute; left: 48px; top: 48px; }
+  #card .brand-title { font-size: 20px; font-weight: 700; color: #1a5276; line-height: 1.3; }
+  #card .brand-url { font-size: 14px; color: #888; margin-top: 4px; }
+
+  /* 右上: ランクバッジ */
+  #card .rank {
+    position: absolute; right: 48px; top: 36px;
+    width: 205px; text-align: center;
+    background: #eaf2f8; border-radius: 14px; padding: 14px;
   }
-  #card .level-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 32px;
-    margin-bottom: 24px;
+  #card .rank-caption { font-size: 12px; color: #555; line-height: 1.4; }
+  #card .rank-letter { font-size: 56px; font-weight: 800; color: #1a5276; line-height: 1.05; }
+  #card .rank-word { font-size: 18px; font-weight: 700; color: #1a5276; line-height: 1.4; }
+
+  /* 左中央: レベル */
+  #card .level { position: absolute; left: 48px; top: 160px; width: 460px; }
+  #card .level-num { font-size: 82px; font-weight: 800; color: #1a5276; letter-spacing: -3px; line-height: 1; }
+  #card .level-en { font-size: 26px; font-weight: 700; color: #232629; line-height: 1.3; margin-top: 6px; }
+  #card .level-ja { font-size: 16px; color: #555; line-height: 1.4; margin-top: 4px; }
+  #card .level-summary { font-size: 16px; color: #232629; line-height: 1.5; margin-top: 8px; }
+
+  /* 左: チップ 2x2 */
+  #card .chips {
+    position: absolute; left: 48px; top: 370px;
+    display: grid; grid-template-columns: 180px 180px; gap: 10px;
   }
-  #card .level-num {
-    font-size: 200px;
-    font-weight: 700;
-    line-height: 0.85;
-    letter-spacing: -0.04em;
+  #card .chip { background: #f4f6f7; border-radius: 10px; padding: 12px 15px; }
+  #card .chip-label { font-size: 14px; color: #555; line-height: 1.4; }
+  #card .chip-value { font-size: 14px; font-weight: 700; color: #1a5276; line-height: 1.4; margin-top: 2px; }
+
+  /* 中央: レーダー / 右: 進捗リング */
+  #card .radar { position: absolute; left: 465px; top: 171px; }
+  #card .ring  { position: absolute; right: 46px; top: 259px; }
+
+  /* 左下: 帯 */
+  #card .cta {
+    position: absolute; left: 48px; bottom: 63px;
+    background: #1a5276; color: #fff;
+    border-radius: 9px; padding: 13px 22px;
+    font-size: 15px; font-weight: 700; line-height: 1.2;
   }
-  #card .level-names {
-    padding-bottom: 28px;
-  }
-  #card .level-en {
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  #card .level-ja {
-    font-size: 22px;
-    opacity: 0.8;
-    margin-top: 4px;
-  }
-  #card .summary {
-    font-size: 22px;
-    margin-bottom: 40px;
-    opacity: 0.95;
-  }
-  #card .progress {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-  }
-  #card .progress-cell {
-    flex: 1;
-    text-align: center;
-  }
-  #card .progress-bar {
-    height: 28px;
-    border: 2px solid rgba(255,255,255,0.45);
-    border-radius: 2px;
-    background: transparent;
-    position: relative;
-    overflow: hidden;
-  }
-  #card .progress-bar.filled {
-    background: #FFFFFF;
-  }
-  #card .progress-bar.partial::after {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 50%;
-    background: #FFFFFF;
-  }
-  #card .progress-label {
-    font-size: 14px;
-    margin-top: 8px;
-    opacity: 0.7;
-  }
-  #card .meta-left {
-    position: absolute;
-    left: 64px;
-    bottom: 40px;
-    font-size: 14px;
-    opacity: 0.7;
-  }
-  #card .meta-right {
-    position: absolute;
-    right: 64px;
-    bottom: 40px;
-    font-size: 14px;
-    opacity: 0.7;
-    text-align: right;
-  }
+
+  /* 最下部の1行 */
+  #card .card-foot { position: absolute; left: 48px; bottom: 28px; font-size: 13px; color: #9aa7b3; line-height: 1.4; }
+
+  /* ===========================================================
+     2枚目以降: 根拠・次の一手・シェア
+     =========================================================== */
   #evidence, #next, #share {
     max-width: 1200px;
-    margin: 0 auto 48px;
+    margin: 0 auto 40px;
     padding: 0 24px;
   }
-  #evidence h2, #next h2, #share h2 {
-    color: #2C5F7C;
-    font-size: 24px;
-    margin-bottom: 16px;
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1a5276;
+    border-left: 5px solid #1a5276;
+    padding-left: 9px;
+    line-height: 1.4;
+    margin-bottom: 14px;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #FFFFFF;
+
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { border: 1px solid #cfd8dc; padding: 8px 10px; text-align: left; vertical-align: top; font-size: 14px; }
+  th { background: #eef3f7; color: #1a5276; font-weight: 700; }
+  th.col-level, td.col-level { width: 260px; }
+  th.col-judge, td.col-judge { width: 90px; white-space: nowrap; }
+
+  /* 判定の3種。色で塗り分けず、濃さだけで差をつける */
+  .judge-met     { color: #1a5276; font-weight: 700; }
+  .judge-partial { color: #555; }
+  .judge-unmet   { color: #888; }
+
+  #next .note { background: #eaf2f8; border-radius: 7px; padding: 9px 12px; font-size: 14px; margin-bottom: 14px; }
+  #next ul { padding-left: 1.4em; }
+  #next li { font-size: 14px; margin-bottom: 6px; }
+
+  .share-button {
+    display: inline-block;
+    background: #1a5276; color: #fff; text-decoration: none;
+    border-radius: 9px; padding: 13px 28px;
+    font-size: 15px; font-weight: 700;
   }
-  th, td {
-    border: 1px solid #D8D8D4;
-    padding: 12px 16px;
-    text-align: left;
-    vertical-align: top;
-    font-size: 15px;
-  }
-  th {
-    background: #E8EEF1;
-    color: #2C5F7C;
-    font-weight: 600;
-  }
-  .judge-met { color: #1B7A3D; font-weight: 600; }
-  .judge-partial { color: #A67C00; font-weight: 600; }
-  .judge-unmet { color: #6B6B6B; font-weight: 600; }
-  #next p {
-    margin-bottom: 12px;
-    font-size: 16px;
-  }
-  #next ul {
-    padding-left: 1.4em;
-  }
-  #next li {
-    margin-bottom: 8px;
-    font-size: 15px;
-  }
-  #share-text {
-    background: #FFFFFF;
-    border: 1px solid #D8D8D4;
-    padding: 16px;
-    white-space: pre-wrap;
-    word-break: break-word;
-    font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
-    font-size: 15px;
-    margin-bottom: 12px;
-  }
-  button {
-    font-family: inherit;
-    font-size: 15px;
-    padding: 8px 20px;
-    background: #2C5F7C;
-    color: #FFFFFF;
-    border: none;
-    cursor: pointer;
-  }
-  button:hover { background: #234D64; }
-  #copy-status {
-    margin-left: 12px;
-    font-size: 14px;
-    color: #6B6B6B;
-  }
+  .share-note { margin-top: 10px; font-size: 13px; color: #555; }
+
   footer {
     max-width: 1200px;
-    margin: 0 auto 64px;
-    padding: 24px;
+    margin: 0 auto 56px;
+    padding: 20px 24px 0;
+    border-top: 1px solid #e1e7ec;
     font-size: 13px;
-    color: #6B6B6B;
-    line-height: 1.8;
-    border-top: 1px solid #D8D8D4;
+    color: #9aa7b3;
+    line-height: 1.9;
   }
-  footer a { color: #2C5F7C; }
+  footer a { color: #9aa7b3; }
 </style>
 </head>
 <body>
 
+<!-- ============================================================
+     #card: Xに貼るカード（1200x630）。ここをスクリーンショットする。
+     差し替える値は「レベル番号 / 英名 / 和名 / 一言サマリ / ランク /
+     チップ4つ / レーダーの6値 / リングの塗り分け / 判定日・判定ツール」
+     ============================================================ -->
 <section id="card">
-  <div class="eyebrow">Agentic Engineering Level</div>
-  <div class="level-row">
-    <div class="level-num">6</div>
-    <div class="level-names">
-      <div class="level-en">Harness Engineering</div>
-      <div class="level-ja">ハーネス設計</div>
+
+  <div class="brand">
+    <div class="brand-title">Agentic Engineering 8段階診断</div>
+    <div class="brand-url">github.com/myucakhr/agentic-level-check</div>
+  </div>
+
+  <!-- ランク対応: 1〜2 = D 入門 / 3〜4 = C 積み上げ中 / 5〜6 = B 仕組み化 / 7 = A 無人化 / 8 = S 自律 -->
+  <div class="rank">
+    <div class="rank-caption">エンジニアランク</div>
+    <div class="rank-letter">A</div>
+    <div class="rank-word">無人化</div>
+  </div>
+
+  <div class="level">
+    <div class="level-num">レベル 7</div>
+    <div class="level-en">Background Agents</div>
+    <div class="level-ja">無人実行</div>
+    <div class="level-summary">見ていない時間もエージェントが回る</div>
+  </div>
+
+  <!-- 値の語彙は3つだけ: 0〜1 = 未着手 / 2〜3 = あり / 4〜5 = 定着 -->
+  <div class="chips">
+    <div class="chip">
+      <div class="chip-label">文脈設計</div>
+      <div class="chip-value">定着</div>
+    </div>
+    <div class="chip">
+      <div class="chip-label">積み上げ</div>
+      <div class="chip-value">定着</div>
+    </div>
+    <div class="chip">
+      <div class="chip-label">ハーネス</div>
+      <div class="chip-value">定着</div>
+    </div>
+    <div class="chip">
+      <div class="chip-label">無人化</div>
+      <div class="chip-value">定着</div>
     </div>
   </div>
-  <p class="summary">止める仕組みはある。無人で回す段階へ</p>
-  <div class="progress">
-    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">1</div></div>
-    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">2</div></div>
-    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">3</div></div>
-    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">4</div></div>
-    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">5</div></div>
-    <div class="progress-cell"><div class="progress-bar filled"></div><div class="progress-label">6</div></div>
-    <div class="progress-cell"><div class="progress-bar partial"></div><div class="progress-label">7</div></div>
-    <div class="progress-cell"><div class="progress-bar"></div><div class="progress-label">8</div></div>
+
+  <!-- 六角形レーダー
+       中心 (190,185) / 1目盛 20px / 最大半径 100px（値5）
+       軸は上から時計回りに 文脈設計・積み上げ・外部接続・ハーネス・無人化・協調
+       頂点座標 = 中心 + 20 * 値 * (cosθ, sinθ)、θ は -90 度から 60 度ずつ -->
+  <div class="radar">
+    <svg width="380" height="370" viewBox="0 0 380 370" role="img" aria-label="6軸レーダーチャート 文脈設計5 積み上げ5 外部接続4 ハーネス4 無人化4 協調2">
+
+      <!-- 目盛り 5段 -->
+      <polygon points="190,165 207.32,175 207.32,195 190,205 172.68,195 172.68,175" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,145 224.64,165 224.64,205 190,225 155.36,205 155.36,165" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,125 241.96,155 241.96,215 190,245 138.04,215 138.04,155" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,105 259.28,145 259.28,225 190,265 120.72,225 120.72,145" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="190,85 276.60,135 276.60,235 190,285 103.40,235 103.40,135" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+
+      <!-- 軸線 -->
+      <line x1="190" y1="185" x2="190" y2="85" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="185" x2="276.60" y2="135" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="185" x2="276.60" y2="235" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="185" x2="190" y2="285" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="185" x2="103.40" y2="235" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="190" y1="185" x2="103.40" y2="135" stroke="#cfd8dc" stroke-width="1"/>
+
+      <!-- 値の多角形（文脈設計5 積み上げ5 外部接続4 ハーネス4 無人化4 協調2） -->
+      <polygon points="190,85 276.60,135 259.28,225 190,265 120.72,225 155.36,165"
+               fill="#1a5276" fill-opacity="0.22" stroke="#1a5276" stroke-width="2" stroke-linejoin="round"/>
+
+      <!-- 頂点の丸 -->
+      <circle cx="190" cy="85" r="4" fill="#1a5276"/>
+      <circle cx="276.60" cy="135" r="4" fill="#1a5276"/>
+      <circle cx="259.28" cy="225" r="4" fill="#1a5276"/>
+      <circle cx="190" cy="265" r="4" fill="#1a5276"/>
+      <circle cx="120.72" cy="225" r="4" fill="#1a5276"/>
+      <circle cx="155.36" cy="165" r="4" fill="#1a5276"/>
+
+      <!-- 軸名（外側・上から時計回り） -->
+      <text x="190" y="68"  text-anchor="middle" font-size="15" font-weight="700" fill="#232629">文脈設計</text>
+      <text x="288" y="141" text-anchor="start"  font-size="15" font-weight="700" fill="#232629">積み上げ</text>
+      <text x="288" y="241" text-anchor="start"  font-size="15" font-weight="700" fill="#232629">外部接続</text>
+      <text x="190" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#232629">ハーネス</text>
+      <text x="92"  y="241" text-anchor="end"    font-size="15" font-weight="700" fill="#232629">無人化</text>
+      <text x="92"  y="141" text-anchor="end"    font-size="15" font-weight="700" fill="#232629">協調</text>
+
+    </svg>
   </div>
-  <div class="meta-left">#AgenticLevel</div>
-  <div class="meta-right">判定日 2026-09-15<br>判定ツール: Claude Code</div>
+
+  <!-- 進捗リング（8分割）
+       中心 (105,105) / 半径 88 / 線幅 14 / セグメント間に 4 度の隙間
+       到達分を navy で塗る。部分達成のレベルは半分だけ navy にする。
+       この見本は 1〜7 が到達、8 が部分達成。 -->
+  <div class="ring">
+    <svg width="210" height="210" viewBox="0 0 210 210" role="img" aria-label="レベル 7 / 8（レベル8は部分達成）">
+
+      <path d="M 108.07 17.05 A 88 88 0 0 1 165.02 40.64"   fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 169.36 44.98 A 88 88 0 0 1 192.95 101.93"  fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 192.95 108.07 A 88 88 0 0 1 169.36 165.02" fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 165.02 169.36 A 88 88 0 0 1 108.07 192.95" fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 101.93 192.95 A 88 88 0 0 1 44.98 169.36"  fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 40.64 165.02 A 88 88 0 0 1 17.05 108.07"   fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 17.05 101.93 A 88 88 0 0 1 40.64 44.98"    fill="none" stroke="#1a5276" stroke-width="14"/>
+
+      <!-- 8番目: 前半が navy（部分）、後半が薄navy -->
+      <path d="M 44.98 40.64 A 88 88 0 0 1 71.32 23.70"     fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 71.32 23.70 A 88 88 0 0 1 101.93 17.05"    fill="none" stroke="#eaf2f8" stroke-width="14"/>
+
+      <text x="105" y="122" text-anchor="middle" font-size="96" font-weight="800" fill="#1a5276">7</text>
+      <text x="105" y="150" text-anchor="middle" font-size="16" fill="#888">/ 8</text>
+
+    </svg>
+  </div>
+
+  <div class="cta">あなたの環境も1コマンドで診断</div>
+
+  <div class="card-foot">判定日 2026-09-15 ・ 判定ツール Codex ・ #AgenticLevel</div>
+
 </section>
 
+<!-- ============================================================
+     #evidence: 根拠。カードに載せなかったパス・件数・数値はここに書く。
+     判定は「満たした」「部分」「未達」の3語だけ。
+     クラスは judge-met / judge-partial / judge-unmet を使い分ける。
+     ============================================================ -->
 <section id="evidence">
   <h2>根拠</h2>
   <table>
     <thead>
       <tr>
-        <th>レベル</th>
-        <th>判定</th>
+        <th class="col-level">レベル</th>
+        <th class="col-judge">判定</th>
         <th>根拠</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>1 Chat</td>
-        <td class="judge-met">満たした</td>
-        <td>日常的に AI チャットで設計・実装を相談している</td>
+        <td class="col-level">1 Tab Complete</td>
+        <td class="col-judge"><span class="judge-met">満たした</span></td>
+        <td>エディタの補完拡張と設定を確認。エージェント型 CLI も日常利用</td>
       </tr>
       <tr>
-        <td>2 Copilot</td>
-        <td class="judge-met">満たした</td>
-        <td>エディタ内補完とインライン編集を常用</td>
+        <td class="col-level">2 Agent IDE</td>
+        <td class="col-judge"><span class="judge-met">満たした</span></td>
+        <td>直近30日のセッション 128件（~/.codex/sessions/ ・ ~/.claude/projects/）</td>
       </tr>
       <tr>
-        <td>3 Agent Loop</td>
-        <td class="judge-met">満たした</td>
-        <td>複数ファイルを跨ぐエージェント実行を日常運用</td>
-      </tr>
-      <tr>
-        <td>4 Custom Instructions</td>
-        <td class="judge-met">満たした</td>
+        <td class="col-level">3 Context Engineering</td>
+        <td class="col-judge"><span class="judge-met">満たした</span></td>
         <td>~/.claude/CLAUDE.md 154行・最終更新 2026-09-13</td>
       </tr>
       <tr>
-        <td>5 Tool Use</td>
-        <td class="judge-met">満たした</td>
+        <td class="col-level">4 Compounding Engineering</td>
+        <td class="col-judge"><span class="judge-met">満たした</span></td>
+        <td>スキル 62本。「2026-08-12 の失敗を受けて追加」など日付つきの追記あり</td>
+      </tr>
+      <tr>
+        <td class="col-level">5 MCP and Skills</td>
+        <td class="col-judge"><span class="judge-met">満たした</span></td>
+        <td>MCP サーバー 9件。セッション履歴に mcp__ の実呼び出しあり</td>
+      </tr>
+      <tr>
+        <td class="col-level">6 Harness Engineering</td>
+        <td class="col-judge"><span class="judge-met">満たした</span></td>
         <td>hooks 41本（PreToolUse 16・Stop 8）exit 2 で停止</td>
       </tr>
       <tr>
-        <td>6 Harness Engineering</td>
-        <td class="judge-met">満たした</td>
-        <td>スキル・ワークフロー・サブエージェントを体系化し、失敗時に人が介入できる停止点がある</td>
+        <td class="col-level">7 Background Agents</td>
+        <td class="col-judge"><span class="judge-met">満たした</span></td>
+        <td>~/Library/LaunchAgents/ に30ジョブ・直近30日のログあり</td>
       </tr>
       <tr>
-        <td>7 Autopilot</td>
-        <td class="judge-partial">部分</td>
-        <td>~/Library/LaunchAgents/ に33ジョブ・直近30日のログあり（コード変更は無人化していない）</td>
-      </tr>
-      <tr>
-        <td>8 Fleet</td>
-        <td class="judge-unmet">未達</td>
-        <td>複数エージェントの並列協調・監視ダッシュボードは未構築</td>
+        <td class="col-level">8 Autonomous Agent Teams</td>
+        <td class="col-judge"><span class="judge-partial">部分</span></td>
+        <td>サブエージェントの受け渡しはあるが、直近30日の無人マージ 0件</td>
       </tr>
     </tbody>
   </table>
 </section>
 
+<!-- ============================================================
+     #next: 現レベルの停滞点を1つと、次のレベルに足りない条件を3つまで。
+     ============================================================ -->
 <section id="next">
   <h2>次の一手</h2>
-  <p>現レベルのよくある停滞点: 人が見ていない時間の失敗が黙って本番に出る</p>
+  <div class="note">人が見ていない時間の失敗が黙って本番に出る</div>
   <ul>
-    <li>コード変更を伴うジョブに、失敗時の自動ロールバックまたは通知ゲートを付ける</li>
-    <li>無人実行の結果を翌朝レビューできるサマリログを日次で生成する</li>
-    <li>本番相当パスへの書き込みを、人が承認するまでブロックするガードを追加する</li>
+    <li>生成物を落とす基準を持ったレビュー役を無人経路に置く</li>
+    <li>無人の成果を main 直行ではなく PR 経由にする</li>
+    <li>無人の起点（schedule）を1本だけ生かす</li>
   </ul>
 </section>
 
+<!-- ============================================================
+     #share: Xを直接開くボタン。text と url は URL エンコード済み。
+     レベル番号・レベル名・結果URLのクエリを変えたらエンコードし直す。
+     コピー用のテキスト欄やコピーボタンは置かない。
+     ============================================================ -->
 <section id="share">
   <h2>Xでシェア</h2>
-  <pre id="share-text">私の Agentic Engineering レベルは 6（Harness Engineering）でした。あなたの環境も1コマンドで診断 → https://github.com/myucakhr/agentic-level-check #AgenticLevel by @osarupolice</pre>
-  <button onclick="copyShare()">コピー</button>
-  <span id="copy-status"></span>
+  <a class="share-button"
+     href="https://x.com/intent/post?text=%E7%A7%81%E3%81%AE%20Agentic%20Engineering%20%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AF%207%EF%BC%88Background%20Agents%EF%BC%89%E3%81%A7%E3%81%97%E3%81%9F%E3%80%82%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E7%92%B0%E5%A2%83%E3%82%821%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A7%E8%A8%BA%E6%96%AD%20%23AgenticLevel%20by%20%40osarupolice&amp;url=https%3A%2F%2Fagentic-level-check.myucakhr.workers.dev%2Fr%3Fl%3D7%26rk%3DA%26v%3D5%2C5%2C4%2C4%2C4%2C2%26t%3Dcodex%26d%3D2026-09-15%26p%3D1"
+     target="_blank" rel="noopener">Xでシェアする</a>
+  <p class="share-note">投稿にはこのカードが自動で付きます</p>
 </section>
 
 <footer>
-  枠組み: Dennis Pilarinos "The 8 Levels of Agentic Engineering"（2026-04-29） https://getunblocked.com/blog/8-levels-of-agentic-engineering/<br>
-  診断プロンプト: 宮内章宏（@osarupolice） https://github.com/myucakhr/agentic-level-check
+  枠組みの出典：Bassim Eledath "The 8 Levels of Agentic Engineering"（2026-03-10） <a href="https://www.bassimeledath.com/blog/levels-of-agentic-engineering">https://www.bassimeledath.com/blog/levels-of-agentic-engineering</a><br>
+  診断プロンプト：@osarupolice <a href="https://github.com/myucakhr/agentic-level-check">https://github.com/myucakhr/agentic-level-check</a>
 </footer>
 
-<script>
-function copyShare() {
-  var text = document.getElementById("share-text").textContent;
-  var status = document.getElementById("copy-status");
-  if (!navigator.clipboard) {
-    status.textContent = "選択してコピーしてください";
-    return;
-  }
-  navigator.clipboard.writeText(text).then(function () {
-    status.textContent = "コピーしました";
-  }).catch(function () {
-    status.textContent = "選択してコピーしてください";
-  });
-}
-</script>
 </body>
 </html>

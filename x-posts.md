@@ -7,9 +7,9 @@
 添付: sample/result-card.png
 
 ```
-Claude Code歴9ヶ月。hook41本、スキル106個、launchd33本を積んで、AIに自分の環境を採点させたら「レベル6／8」だった。
+Claude Code歴9ヶ月。hook41本、スキル106個、launchd33本を積んで、AIに自分の環境を採点させたら「レベル7／8」だった。
 
-足りなかったのは、コードの無人実行と複数エージェントの協調。
+足りなかったのは、複数エージェントが人の指示なしに協調してマージまで進む仕組み（レベル8）。
 
 自分の環境を1コマンドで診断できるプロンプトを公開した
 https://github.com/myucakhr/agentic-level-check
@@ -27,10 +27,10 @@ claude "$(curl -sL https://raw.githubusercontent.com/myucakhr/agentic-level-chec
 #AgenticLevel
 ```
 
-## 案C: 自己開示（レベル6でも足りなかった3つ）
+## 案C: 自己開示（レベル7でも足りなかった3つ）
 
 ```
-AIに自分の開発環境を面接官の厳しさで採点させたら、レベル6でも容赦なかった。
+AIに自分の開発環境を面接官の厳しさで採点させたら、レベル7でも容赦なかった。
 
 ・Python 8万行にテスト9本
 ・壊れたMCPリポを2週間放置
@@ -44,4 +44,4 @@ https://github.com/myucakhr/agentic-level-check
 
 - 3案とも140字を超える場合は、URL 行を残して本文を削る
 - 結果カードの画像は `sample/result-card.png`（1200×675）
-- 出典（Dennis Pilarinos の記事）はリポジトリの README と結果 HTML の脚注に入っている。投稿本文には入れない
+- 出典（Bassim Eledath の原典記事）はリポジトリの README と結果 HTML の脚注に入っている。投稿本文には入れない
