@@ -73,6 +73,7 @@ Cursor / Gemini CLI / Copilot CLI: `PROMPT.md` の中身をそのまま貼り付
 - 枠組み（原典）: Bassim Eledath, "The 8 Levels of Agentic Engineering"（2026-03-10） https://www.bassimeledath.com/blog/levels-of-agentic-engineering
 - 解説記事（参考）: Dennis Pilarinos, "The 8 Levels of Agentic Engineering: AI Maturity Model"（Unblocked、2026-04-29） https://getunblocked.com/blog/8-levels-of-agentic-engineering/
 - 診断プロンプト: 宮内章宏（株式会社SmartFlow） X: [@osarupolice](https://x.com/osarupolice)
+- この診断は非公式のもので、原典の著者とは関係ありません。
 
 ## ライセンス
 
@@ -139,6 +140,7 @@ The prompt instructs the agent to work read-only, to create only the result HTML
 
 - Framework: Bassim Eledath, "The 8 Levels of Agentic Engineering" (2026-03-10) https://www.bassimeledath.com/blog/levels-of-agentic-engineering
 - Prompt: Akihiro Miyauchi (SmartFlow Inc.) X: [@osarupolice](https://x.com/osarupolice)
+- This is an unofficial project. It is not affiliated with or endorsed by the author of the framework.
 
 ## License
 

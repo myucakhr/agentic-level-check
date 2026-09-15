@@ -71,9 +71,10 @@
    ボタンを1つ置く: `<a href="https://x.com/intent/post?text=（URL エンコードした本文）&url=（URL エンコードした結果 URL）" target="_blank" rel="noopener">Xでシェアする</a>`（navy 背景・白文字・角丸 9px）。本文（N とレベル名は判定結果に置き換える）:
    `私の Agentic Engineering レベルは N（レベル名）でした。あなたの環境も1コマンドで診断 #AgenticLevel by @osarupolice`
    ボタンの下に「投稿にはこのカードが自動で付きます」と1行添える。コピー用のテキスト欄やコピーボタンは置かない
-6. `<footer>`（`#9aa7b3` 13px）次の2行をそのまま書く（URL はリンクにする）:
+6. `<footer>`（`#9aa7b3` 13px）次の3行をそのまま書く（URL はリンクにする）:
    `枠組みの出典：Bassim Eledath "The 8 Levels of Agentic Engineering"（2026-03-10）https://www.bassimeledath.com/blog/levels-of-agentic-engineering`
    `診断プロンプト：@osarupolice https://github.com/myucakhr/agentic-level-check`
+   `この診断は非公式のもので、原典の著者とは関係ありません。`
 
 保存後、保存した絶対パスを表示し、macOS なら `open agentic-level-result.html` を試みる。最後に、到達レベルと「次のレベルに足りない条件」と結果 URL をチャットにも書く。
 

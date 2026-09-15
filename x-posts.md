@@ -79,4 +79,6 @@ https://agentic-level-check.myucakhr.workers.dev/r?l=7&rk=A&v=5,5,5,4,4,2&t=cc&d
 
 AIがページを読んで手順どおりに動き、結果をカード1枚で出します。ChatGPT のようにファイルを読めないAIでは、8つの質問に答える形になります。
 読み取り専用で動き、パスワードやメールアドレスは結果に書きません。
+枠組みは Bassim Eledath さんの "The 8 Levels of Agentic Engineering" を元にした非公式の診断です。
+原典 → https://www.bassimeledath.com/blog/levels-of-agentic-engineering
 ```

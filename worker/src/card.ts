@@ -781,7 +781,8 @@ ${COMMANDS.map((c) => `  <pre>${e(c)}</pre>`).join('\n')}
 
   <footer>
     枠組みの出典：Bassim Eledath "The 8 Levels of Agentic Engineering"（2026-03-10） <a href="${e(SOURCE_URL)}">${e(SOURCE_URL)}</a><br>
-    診断プロンプト：${e(X_ACCOUNT)} <a href="${e(REPO_URL)}">${e(REPO_URL)}</a>
+    診断プロンプト：${e(X_ACCOUNT)} <a href="${e(REPO_URL)}">${e(REPO_URL)}</a><br>
+    この診断は非公式のもので、原典の著者とは関係ありません。
   </footer>
 
 </div>
