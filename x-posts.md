@@ -4,7 +4,7 @@
 
 ## 案A: 自分の結果カード画像つき（初回投稿）
 
-添付: sample/result-card.png
+画像の添付は不要。本文の URL を結果 URL（https://agentic-level-check.myucakhr.workers.dev/r?l=7&rk=A&v=5,5,5,4,4,3&t=cc&d=2026-09-15&p=1）にすると、X がカード画像を自動で付ける。リポジトリ URL は結果ページの中にある
 
 ```
 Claude Code歴9ヶ月。hook41本、スキル106個、launchd33本を積んで、AIに自分の環境を採点させたら「レベル7／8」だった。
@@ -43,5 +43,5 @@ https://github.com/myucakhr/agentic-level-check
 ## 補足
 
 - 3案とも140字を超える場合は、URL 行を残して本文を削る
-- 結果カードの画像は `sample/result-card.png`（1200×675）
+- 結果カードは Worker が生成する（`https://agentic-level-check.myucakhr.workers.dev/card.png?l=7&rk=A&v=5,5,5,4,4,3&t=cc&d=2026-09-15&p=1`）。画像ファイルを手元に置く必要はない
 - 出典（Bassim Eledath の原典記事）はリポジトリの README と結果 HTML の脚注に入っている。投稿本文には入れない
