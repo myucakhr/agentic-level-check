@@ -2,178 +2,187 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agentic Engineering 8段階診断 結果</title>
+<title>Agentic Engineering 8段階診断 — レベル7</title>
 <style>
-  body{margin:0;padding:32px;background:#f4f6f7;color:#232629;
-       font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
-       font-size:15px;line-height:1.75;}
-  .wrap{max-width:1200px;margin:0 auto;}
+  html,body{margin:0;padding:0;background:#f4f6f7;color:#232629;
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;}
+  .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px;}
   #card{position:relative;width:1200px;height:630px;background:#fff;border:1px solid #cfd8dc;
-        border-radius:16px;padding:48px;box-sizing:border-box;overflow:hidden;}
-  section{margin-bottom:40px;}
-  h2{font-size:21px;color:#1a5276;border-left:5px solid #1a5276;padding-left:12px;margin:0 0 18px;}
-  table{border-collapse:collapse;width:100%;background:#fff;}
-  th,td{border:1px solid #cfd8dc;padding:10px 12px;text-align:left;vertical-align:top;font-size:14px;}
-  th{background:#eef3f7;font-weight:700;}
-  .note{background:#eaf2f8;border-radius:7px;padding:14px 18px;margin:0 0 16px;}
-  ul{margin:0;padding-left:1.3em;}
-  li{margin-bottom:6px;}
-  a.btn{display:inline-block;background:#1a5276;color:#fff;text-decoration:none;
-        border-radius:9px;padding:12px 26px;font-weight:700;font-size:15px;}
-  footer{color:#9aa7b3;font-size:13px;line-height:1.9;}
+    border-radius:16px;overflow:hidden;}
+  #card .abs{position:absolute;}
+  section{margin-top:40px;}
+  h2{font-size:22px;color:#1a5276;border-left:5px solid #1a5276;padding-left:12px;margin:0 0 16px;}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff;}
+  th,td{border:1px solid #cfd8dc;padding:9px 12px;text-align:left;vertical-align:top;}
+  th{background:#eef3f7;color:#232629;font-weight:700;}
+  td.lv{white-space:nowrap;font-weight:700;color:#1a5276;}
+  td.jd{white-space:nowrap;}
+  .note{background:#eaf2f8;border-radius:7px;padding:14px 16px;font-size:14px;line-height:1.7;}
+  ul{margin:14px 0 0;padding-left:20px;font-size:14px;line-height:1.9;}
+  .btn{display:inline-block;background:#1a5276;color:#fff;text-decoration:none;border-radius:9px;
+    padding:12px 24px;font-size:15px;font-weight:700;}
+  .sub{font-size:13px;color:#888;margin-top:10px;}
+  footer{margin-top:44px;font-size:13px;color:#9aa7b3;line-height:1.9;}
   footer a{color:#9aa7b3;}
-  .sub{color:#555;}
-  .cap{color:#888;}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <section id="card">
-  <!-- 左上 -->
-  <div style="position:absolute;left:48px;top:44px;">
-    <div style="color:#1a5276;font-weight:700;font-size:20px;">Agentic Engineering 8段階診断</div>
-    <div style="color:#888;font-size:14px;margin-top:4px;">github.com/myucakhr/agentic-level-check</div>
+  <!-- タイトル -->
+  <div class="abs" style="left:40px;top:34px;font-size:28px;font-weight:700;color:#1a5276;">Agentic Engineering 8段階診断</div>
+  <div class="abs" style="left:40px;top:72px;font-size:16px;color:#888;">github.com/myucakhr/agentic-level-check</div>
+
+  <!-- ランクバッジ -->
+  <div class="abs" style="right:40px;top:30px;width:250px;height:130px;background:#eaf2f8;border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <div style="font-size:14px;color:#555;">エンジニアランク</div>
+    <div style="font-size:72px;font-weight:800;color:#1a5276;line-height:1.05;">A</div>
+    <div style="font-size:22px;font-weight:700;color:#1a5276;">無人化</div>
   </div>
 
-  <!-- 右上 ランク -->
-  <div style="position:absolute;right:48px;top:44px;width:205px;background:#eaf2f8;border-radius:14px;padding:14px 0 16px;text-align:center;box-sizing:border-box;">
-    <div style="color:#555;font-size:12px;">エンジニアランク</div>
-    <div style="color:#1a5276;font-weight:800;font-size:56px;line-height:1.1;">A</div>
-    <div style="color:#1a5276;font-weight:700;font-size:18px;">無人化</div>
-  </div>
-
-  <!-- 左中央 レベル -->
-  <div style="position:absolute;left:48px;top:138px;width:460px;">
-    <div style="color:#1a5276;font-weight:800;font-size:82px;line-height:1.0;">レベル 7</div>
-    <div style="color:#232629;font-weight:700;font-size:26px;margin-top:14px;">Background Agents</div>
-    <div style="color:#555;font-size:16px;margin-top:2px;">無人実行</div>
-    <div style="color:#232629;font-size:16px;margin-top:10px;">夜間も人なしで走り、成果が残る</div>
-  </div>
+  <!-- レベル -->
+  <div class="abs" style="left:40px;top:112px;font-size:108px;font-weight:800;color:#1a5276;letter-spacing:-4px;line-height:1;">レベル 7</div>
+  <div class="abs" style="left:40px;top:232px;font-size:30px;font-weight:700;color:#232629;">Background Agents</div>
+  <div class="abs" style="left:40px;top:272px;font-size:18px;color:#555;">無人実行</div>
+  <div class="abs" style="left:40px;top:302px;width:420px;font-size:18px;color:#232629;line-height:1.5;">寝ている間にエージェントが回り切る</div>
 
   <!-- チップ 2×2 -->
-  <div style="position:absolute;left:48px;top:392px;width:370px;">
-    <div style="display:flex;gap:10px;margin-bottom:10px;">
-      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
-        <div style="color:#555;font-size:12px;">文脈設計</div>
-        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
-      </div>
-      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
-        <div style="color:#555;font-size:12px;">積み上げ</div>
-        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
-      </div>
-    </div>
-    <div style="display:flex;gap:10px;">
-      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
-        <div style="color:#555;font-size:12px;">ハーネス</div>
-        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
-      </div>
-      <div style="width:180px;background:#f4f6f7;border-radius:10px;padding:8px 12px;box-sizing:border-box;">
-        <div style="color:#555;font-size:12px;">無人化</div>
-        <div style="color:#1a5276;font-weight:700;font-size:19px;">定着</div>
-      </div>
-    </div>
+  <div class="abs" style="left:40px;top:360px;width:200px;height:60px;background:#f4f6f7;border-radius:10px;
+    display:flex;flex-direction:column;justify-content:center;padding-left:14px;box-sizing:border-box;">
+    <div style="font-size:14px;color:#555;">文脈設計</div>
+    <div style="font-size:18px;font-weight:700;color:#1a5276;">定着</div>
+  </div>
+  <div class="abs" style="left:252px;top:360px;width:200px;height:60px;background:#f4f6f7;border-radius:10px;
+    display:flex;flex-direction:column;justify-content:center;padding-left:14px;box-sizing:border-box;">
+    <div style="font-size:14px;color:#555;">積み上げ</div>
+    <div style="font-size:18px;font-weight:700;color:#1a5276;">定着</div>
+  </div>
+  <div class="abs" style="left:40px;top:430px;width:200px;height:60px;background:#f4f6f7;border-radius:10px;
+    display:flex;flex-direction:column;justify-content:center;padding-left:14px;box-sizing:border-box;">
+    <div style="font-size:14px;color:#555;">ハーネス</div>
+    <div style="font-size:18px;font-weight:700;color:#1a5276;">定着</div>
+  </div>
+  <div class="abs" style="left:252px;top:430px;width:200px;height:60px;background:#f4f6f7;border-radius:10px;
+    display:flex;flex-direction:column;justify-content:center;padding-left:14px;box-sizing:border-box;">
+    <div style="font-size:14px;color:#555;">無人化</div>
+    <div style="font-size:18px;font-weight:700;color:#1a5276;">定着</div>
   </div>
 
-  <!-- 中央 レーダー -->
-  <div style="position:absolute;left:498px;top:128px;">
-    <svg width="380" height="370" viewBox="0 0 380 370" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="190,158 209.05,169 209.05,191 190,202 170.95,191 170.95,169" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,136 228.10,158 228.10,202 190,224 151.90,202 151.90,158" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,114 247.16,147 247.16,213 190,246 132.84,213 132.84,147" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,92 266.21,136 266.21,224 190,268 113.79,224 113.79,136" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,70 285.26,125 285.26,235 190,290 94.74,235 94.74,125" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <line x1="190" y1="180" x2="190" y2="70" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="180" x2="285.26" y2="125" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="180" x2="285.26" y2="235" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="180" x2="190" y2="290" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="180" x2="94.74" y2="235" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="180" x2="94.74" y2="125" stroke="#cfd8dc" stroke-width="1"/>
-      <polygon points="190,70 285.26,125 285.26,235 190,268 113.79,224 132.84,147"
-               fill="#1a5276" fill-opacity="0.22" stroke="#1a5276" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="190" cy="70" r="4" fill="#1a5276"/>
-      <circle cx="285.26" cy="125" r="4" fill="#1a5276"/>
-      <circle cx="285.26" cy="235" r="4" fill="#1a5276"/>
-      <circle cx="190" cy="268" r="4" fill="#1a5276"/>
-      <circle cx="113.79" cy="224" r="4" fill="#1a5276"/>
-      <circle cx="132.84" cy="147" r="4" fill="#1a5276"/>
-      <g font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="15" font-weight="700" fill="#232629">
-        <text x="190" y="50" text-anchor="middle">文脈設計</text>
-        <text x="376" y="116" text-anchor="end">積み上げ</text>
-        <text x="376" y="254" text-anchor="end">外部接続</text>
-        <text x="190" y="318" text-anchor="middle">ハーネス</text>
-        <text x="4" y="254" text-anchor="start">無人化</text>
-        <text x="4" y="116" text-anchor="start">協調</text>
-      </g>
+  <!-- 誘導帯 -->
+  <div class="abs" style="left:40px;top:504px;background:#1a5276;color:#fff;border-radius:10px;
+    padding:14px 26px;font-size:18px;font-weight:700;">あなたの環境も1コマンドで診断</div>
+
+  <!-- フッター行 -->
+  <div class="abs" style="left:40px;top:588px;font-size:14px;color:#9aa7b3;">判定日 2026-09-15 ・ 判定ツール Claude Code ・ #AgenticLevel</div>
+
+  <!-- レーダー -->
+  <div class="abs" style="left:470px;top:118px;">
+    <svg width="400" height="400" viewBox="0 0 400 400">
+      <polygon points="200,50 329.9,125 329.9,275 200,350 70.1,275 70.1,125" style="fill:none;stroke:#e1e7ec;stroke-width:1"/>
+      <polygon points="200,80 303.9,140 303.9,260 200,320 96.1,260 96.1,140" style="fill:none;stroke:#e1e7ec;stroke-width:1"/>
+      <polygon points="200,110 277.9,155 277.9,245 200,290 122.1,245 122.1,155" style="fill:none;stroke:#e1e7ec;stroke-width:1"/>
+      <polygon points="200,140 252,170 252,230 200,260 148,230 148,170" style="fill:none;stroke:#e1e7ec;stroke-width:1"/>
+      <polygon points="200,170 226,185 226,215 200,230 174,215 174,185" style="fill:none;stroke:#e1e7ec;stroke-width:1"/>
+      <line x1="200" y1="200" x2="200" y2="50" style="stroke:#cfd8dc;stroke-width:1"/>
+      <line x1="200" y1="200" x2="329.9" y2="125" style="stroke:#cfd8dc;stroke-width:1"/>
+      <line x1="200" y1="200" x2="329.9" y2="275" style="stroke:#cfd8dc;stroke-width:1"/>
+      <line x1="200" y1="200" x2="200" y2="350" style="stroke:#cfd8dc;stroke-width:1"/>
+      <line x1="200" y1="200" x2="70.1" y2="275" style="stroke:#cfd8dc;stroke-width:1"/>
+      <line x1="200" y1="200" x2="70.1" y2="125" style="stroke:#cfd8dc;stroke-width:1"/>
+      <polygon points="200,50 329.9,125 329.9,275 200,320 96.1,260 148,170"
+        style="fill:#1a5276;fill-opacity:0.22;stroke:#1a5276;stroke-width:2.5"/>
+      <circle cx="200" cy="50" r="5" fill="#1a5276"/>
+      <circle cx="329.9" cy="125" r="5" fill="#1a5276"/>
+      <circle cx="329.9" cy="275" r="5" fill="#1a5276"/>
+      <circle cx="200" cy="320" r="5" fill="#1a5276"/>
+      <circle cx="96.1" cy="260" r="5" fill="#1a5276"/>
+      <circle cx="148" cy="170" r="5" fill="#1a5276"/>
     </svg>
   </div>
 
-  <!-- 右 進捗リング -->
-  <div style="position:absolute;left:942px;top:206px;">
-    <svg width="210" height="210" viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" stroke-width="20" stroke-linecap="butt">
-        <path d="M108.07 17.05 A88 88 0 0 1 165.01 40.64" stroke="#1a5276"/>
-        <path d="M169.36 44.99 A88 88 0 0 1 192.95 101.93" stroke="#1a5276"/>
-        <path d="M192.95 108.07 A88 88 0 0 1 169.36 165.01" stroke="#1a5276"/>
-        <path d="M165.01 169.36 A88 88 0 0 1 108.07 192.95" stroke="#1a5276"/>
-        <path d="M101.93 192.95 A88 88 0 0 1 44.99 169.36" stroke="#1a5276"/>
-        <path d="M40.64 165.01 A88 88 0 0 1 17.05 108.07" stroke="#1a5276"/>
-        <path d="M17.05 101.93 A88 88 0 0 1 40.64 44.99" stroke="#1a5276"/>
-        <path d="M44.99 40.64 A88 88 0 0 1 71.32 23.70" stroke="#1a5276"/>
-        <path d="M71.32 23.70 A88 88 0 0 1 101.93 17.05" stroke="#e1e7ec"/>
+  <!-- 軸名 -->
+  <div class="abs" style="left:625px;top:114px;width:90px;height:24px;font-size:18px;font-weight:700;color:#232629;display:flex;align-items:center;justify-content:center;">文脈設計</div>
+  <div class="abs" style="left:824px;top:216px;width:90px;height:24px;font-size:18px;font-weight:700;color:#232629;display:flex;align-items:center;justify-content:flex-start;">積み上げ</div>
+  <div class="abs" style="left:824px;top:394px;width:90px;height:24px;font-size:18px;font-weight:700;color:#232629;display:flex;align-items:center;justify-content:flex-start;">外部接続</div>
+  <div class="abs" style="left:625px;top:496px;width:90px;height:24px;font-size:18px;font-weight:700;color:#232629;display:flex;align-items:center;justify-content:center;">ハーネス</div>
+  <div class="abs" style="left:426px;top:394px;width:90px;height:24px;font-size:18px;font-weight:700;color:#232629;display:flex;align-items:center;justify-content:flex-end;">無人化</div>
+  <div class="abs" style="left:426px;top:216px;width:90px;height:24px;font-size:18px;font-weight:700;color:#232629;display:flex;align-items:center;justify-content:flex-end;">協調</div>
+
+  <!-- 進捗リング -->
+  <div class="abs" style="right:40px;top:200px;width:270px;height:270px;">
+    <svg width="270" height="270" viewBox="0 0 270 270">
+      <g transform="rotate(-90 135 135)" fill="none" stroke-width="30">
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="0"/>
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="-94.25"/>
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="-188.5"/>
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="-282.74"/>
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="-376.99"/>
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="-471.24"/>
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="-565.49"/>
+        <circle cx="135" cy="135" r="120" stroke="#e1e7ec" stroke-dasharray="89.25 664.73" stroke-dashoffset="-659.74"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="89.25 664.73" stroke-dashoffset="0"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="89.25 664.73" stroke-dashoffset="-94.25"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="89.25 664.73" stroke-dashoffset="-188.5"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="89.25 664.73" stroke-dashoffset="-282.74"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="89.25 664.73" stroke-dashoffset="-376.99"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="89.25 664.73" stroke-dashoffset="-471.24"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="89.25 664.73" stroke-dashoffset="-565.49"/>
+        <circle cx="135" cy="135" r="120" stroke="#1a5276" stroke-dasharray="44.6 709.38" stroke-dashoffset="-659.74"/>
       </g>
-      <text x="105" y="118" text-anchor="middle" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="96" font-weight="800" fill="#1a5276">7</text>
-      <text x="105" y="152" text-anchor="middle" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic, sans-serif" font-size="18" fill="#888">/ 8</text>
     </svg>
   </div>
-
-  <!-- 左下 帯 -->
-  <div style="position:absolute;left:48px;top:512px;background:#1a5276;color:#fff;border-radius:9px;padding:10px 22px;font-size:16px;font-weight:700;">
-    あなたの環境も1コマンドで診断
-  </div>
-
-  <!-- 最下部 -->
-  <div style="position:absolute;left:48px;top:574px;color:#9aa7b3;font-size:13px;">
-    判定日 2026-09-15 ・ 判定ツール Claude Code ・ #AgenticLevel
+  <div class="abs" style="right:40px;top:200px;width:270px;height:270px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;">
+    <div style="font-size:120px;font-weight:800;color:#1a5276;line-height:1;">7</div>
+    <div style="font-size:20px;color:#888;">/ 8</div>
   </div>
 </section>
 
 <section id="evidence">
   <h2>根拠</h2>
   <table>
-    <tr><th style="width:230px;">レベル</th><th style="width:96px;">判定</th><th>根拠</th></tr>
+    <tr><th style="width:230px;">レベル</th><th style="width:90px;">判定</th><th>根拠</th></tr>
     <tr>
-      <td>1 Tab Complete（補完）</td><td>満たした</td>
-      <td>エージェント型CLIが3系統稼働（Claude Code / Codex CLI / Cursor）。<code>~/.cursor/</code> に mcp.json・hooks.json・chats が実在。</td>
+      <td class="lv">1 Tab Complete<br>補完</td>
+      <td class="jd">満たした</td>
+      <td>エージェント型CLIを常用（Claude Code / Codex CLI / Cursor / Gemini CLI の設定がすべて実在）。<br>Cursor は <code>~/.cursor/</code> に mcp.json・hooks.json・rules を保持。</td>
     </tr>
     <tr>
-      <td>2 Agent IDE（対話型エージェント）</td><td>満たした</td>
-      <td>直近30日のセッションログが <code>~/.claude/projects/</code> に1,096件、<code>~/.codex/sessions/</code> に2,296件。<br>基準の5件を3桁上回る。</td>
+      <td class="lv">2 Agent IDE<br>対話型エージェント</td>
+      <td class="jd">満たした</td>
+      <td>直近30日のセッション記録は Claude Code 1,111件（<code>~/.claude/projects/</code>）、Codex CLI 2,296件（<code>~/.codex/sessions/</code>）。<br>直近7日だけで Claude Code 378件。基準の5件を大きく超える。</td>
     </tr>
     <tr>
-      <td>3 Context Engineering（文脈設計）</td><td>満たした</td>
-      <td><code>./CLAUDE.md</code> 168行（2026-09-09更新）、<code>~/.claude/CLAUDE.md</code> 154行（2026-08-28）、<code>./.agent/AGENTS.md</code> 176行（2026-08-22）、<code>~/.codex/AGENTS.md</code>、<code>./.cursor/rules/office-files.mdc</code>。<br>汎用テンプレではなく「同期がsymlinkと.gitを壊すので実体配置する」等の固有事情を記述。</td>
+      <td class="lv">3 Context Engineering<br>文脈設計</td>
+      <td class="jd">満たした</td>
+      <td>ルールファイル6本が現役: <code>./CLAUDE.md</code> 168行（2026-09-09更新）、<code>./AGENTS.md</code> 105行（09-08）、<code>.agent/AGENTS.md</code> 176行（08-22）、<code>~/.claude/CLAUDE.md</code> 154行（08-28）、<code>~/.codex/AGENTS.md</code>、<code>.cursor/rules/office-files.mdc</code>。<br>内容はこの環境固有（同期ゾーン外に <code>.git</code> を置く理由、外部venvのフォールバック順、launchdジョブ名、平文キーを置かない運用）。全ファイル200行以内で役割分割済み。</td>
     </tr>
     <tr>
-      <td>4 Compounding Engineering（積み上げ）</td><td>満たした</td>
-      <td>スキル110件（<code>~/.claude/skills/</code>・最新は2026-09-15更新）、ワークフロー22件、サブエージェント定義3件。<br>「2026-08-22の使用状況分析で実測」「2026-07-17 本人の指示」など、失敗と実測から書き足した日付つき記述をルール内に確認。</td>
+      <td class="lv">4 Compounding Engineering<br>積み上げ</td>
+      <td class="jd">満たした</td>
+      <td>再利用資産はスキル110件（<code>.claude/skills/</code>）、ワークフロー22件、サブエージェント定義3件。最新更新は判定日当日。<br>経験からの書き足しも日付つきで残る（「2026-08-22の使用状況分析で実測」「2026-09-08 に移動した例」「2026-07-13 移行完了・騒がない」など）。</td>
     </tr>
     <tr>
-      <td>5 MCP and Skills（外部ツール接続）</td><td>満たした</td>
-      <td>MCPサーバー設定はClaude Code 8件・Codex 9件・Cursor 2件・Gemini 4件。<br>直近30日で719セッションに <code>mcp__</code> 呼び出し。直近14日の内訳は playwright 187回・freee 144回・claude.ai系 88回・taskflow 37回ほか。</td>
+      <td class="lv">5 MCP and Skills<br>外部ツール接続</td>
+      <td class="jd">満たした</td>
+      <td>設定はClaude Code 8件＋プロジェクト単位4件、Codex CLI 10件、Cursor 2件、Gemini CLI 4件。<br>実呼び出しあり: 直近30日のセッション734ファイルに <code>mcp__</code> の呼び出しが残り、実際に叩かれたサーバーは19種（会計API・カレンダー・メール・チャット・ブラウザ・解析・自作タスク基盤など）。</td>
     </tr>
     <tr>
-      <td>6 Harness Engineering（ハーネス）</td><td>満たした</td>
-      <td><code>~/.claude/hooks/</code> に exit 2 で作業を止めるガードが16本（環境変数書き込み・大量削除・素の .git 作成・未検証での完了宣言などを実際にブロック）。settings.json の登録は PreToolUse 16本・Stop 8本・UserPromptSubmit 7本。<br>ガード自身の自動テスト（<code>test_*.py</code>）と、無人実行側の「全STEP PASSまで再試行」ループも確認。</td>
+      <td class="lv">6 Harness Engineering<br>ハーネス</td>
+      <td class="jd">満たした</td>
+      <td>止める仕組みが実働: <code>~/.claude/hooks/</code> に <code>exit 2</code> で遮断するガードが20本（同期ゾーンへの素の <code>.git</code> 作成、大量削除、秘密ファイル書き込み、未検証の完了報告、出典なしの断定など）。設定側は14イベント・約50フック、うちPreToolUse 16本。<br>実績も残る: 直近14日のセッションにブロック出力1,044回。加えて品質評価ハーネス（日次の機械シグナル＋週次のLLM判定8軸採点）が稼働。ただしメインリポジトリにはテスト・lintのマージゲートがなく、CIによる停止は未整備。</td>
     </tr>
     <tr>
-      <td>7 Background Agents（無人実行）</td><td>満たした</td>
-      <td>launchd定義46件・稼働28件。毎朝6:00の日次AIジョブが Claude Code をヘッドレス起動し、2026-09-15 06:18 に exit=0 で完走（所要1,086秒）。<br>ログ63本が直近30日に更新。無人ジョブ由来のコミット（日次パイプライン・週次レポート）がリポジトリに残っている。</td>
+      <td class="lv">7 Background Agents<br>無人実行</td>
+      <td class="jd">満たした</td>
+      <td>launchd定義46本・稼働27ジョブ。実行ステータスJSONは判定日 2026-09-15 の 04:41〜12:59 まで更新され、日次・週次・月次とも生きている。<br>中核は無人のエージェント実行: launchdが Claude Code CLI を起動→9ステップの成果物を検証→FAILなら自動で1回再実行→Git commit。直近30日のコミット73件中67件が無人パイプライン由来。</td>
     </tr>
     <tr>
-      <td>8 Autonomous Agent Teams（自律チーム）</td><td>部分</td>
-      <td>協調の材料はある: Stop時に別モデル（Gemini）が文書を自動校正、<code>cursor-exec</code> 経由の別モデル委譲が直近30日で200回超、サブエージェント起動が直近14日で約280回。<br>だが無人でマージされた成果がゼロ。直近30日のマージコミット0件、マージ済みPRは2026-05-14が最後、主要リポジトリにブランチ保護なし。</td>
+      <td class="lv">8 Autonomous Agent Teams<br>自律チーム</td>
+      <td class="jd">部分</td>
+      <td>受け渡しの仕組みは存在する（別モデルへ委譲する共通ラッパー、重要タスクを別AI→別AI→検証の順で通す手順、サブエージェント起動39回／直近7日）。ただし起動はすべて人の指示。<br>無人側は単一エージェント＋ルールベース検証にとどまり、週次のLLM判定も採点・通知どまりで生成物を落とさない。マージ済みPRは2026-05-14の1件（作成者は人）で、直近30日の無人マージはゼロ。</td>
     </tr>
   </table>
 </section>
@@ -181,19 +190,20 @@
 <section id="next">
   <h2>次の一手</h2>
   <div class="note">
-    よくある停滞点: 人が見ていない時間に動くぶん、失敗が黙って本番に出る。日次ジョブが「動いた」ことと「正しい結果を出した」ことは別で、exit 0 のまま中身が空でも誰も気づかない。ここは沈黙故障の検知を足すところまでで止まりやすい。
+    レベル7でよく詰まるのはここ。無人で回る量が増えるほど、誰も見ていない時間に出た失敗がそのまま成果物になる。検証は9ステップの合格判定まで自動化されているが、通ったかどうかを見ているのは人で、失敗が黙って本番（KB・レポート・投稿）に混ざった時に気づく仕組みがまだ薄い。
   </div>
   <ul>
-    <li>無人でマージされた成果が直近30日でゼロ（マージコミット0件・直近PRは2026-05-14）。まず1リポジトリでPR経由の運用に切り替える。</li>
-    <li>レビュー役が生成物を落とせない。Gemini校正はバックグラウンドで走るだけで、差し戻しも停止もしない。</li>
-    <li>ブランチ保護が未設定で、CIのテスト失敗がマージを止めない（makkuroにCIはあるが保護ルールなし）。</li>
+    <li>エージェントの生成物を別のエージェントがレビューし、不合格なら差し戻して止める受け渡しを無人経路に組み込む（現状の週次LLM判定は採点と通知だけで、落とす権限がない）</li>
+    <li>直近30日に無人でマージされた成果がない。自動生成→自動レビュー→自動マージのどこかに必ず人の操作が挟まっている</li>
+    <li>無人で動いているのは生成物（ナレッジ・レポート・投稿）まで。コード変更を無人で提案・検証・反映する経路がない</li>
   </ul>
 </section>
 
 <section id="share">
   <h2>Xでシェア</h2>
-  <p><a class="btn" href="https://x.com/intent/post?text=%E7%A7%81%E3%81%AE%20Agentic%20Engineering%20%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AF%207%EF%BC%88Background%20Agents%EF%BC%89%E3%81%A7%E3%81%97%E3%81%9F%E3%80%82%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E7%92%B0%E5%A2%83%E3%82%821%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A7%E8%A8%BA%E6%96%AD%20%23AgenticLevel%20by%20%40osarupolice&amp;url=https%3A%2F%2Fagentic-level-check.myucakhr.workers.dev%2Fr%3Fl%3D7%26rk%3DA%26v%3D5%2C5%2C5%2C4%2C4%2C3%26t%3Dcc%26d%3D2026-09-15%26p%3D1" target="_blank" rel="noopener">Xでシェアする</a></p>
-  <p class="cap">投稿にはこのカードが自動で付きます</p>
+  <a class="btn" target="_blank" rel="noopener"
+     href="https://x.com/intent/post?text=%E7%A7%81%E3%81%AE%20Agentic%20Engineering%20%E3%83%AC%E3%83%99%E3%83%AB%E3%81%AF%207%EF%BC%88Background%20Agents%EF%BC%89%E3%81%A7%E3%81%97%E3%81%9F%E3%80%82%E3%81%82%E3%81%AA%E3%81%9F%E3%81%AE%E7%92%B0%E5%A2%83%E3%82%821%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%A7%E8%A8%BA%E6%96%AD%20%23AgenticLevel%20by%20%40osarupolice&amp;url=https%3A%2F%2Fagentic-level-check.myucakhr.workers.dev%2Fr%3Fl%3D7%26rk%3DA%26v%3D5%2C5%2C5%2C4%2C4%2C2%26t%3Dcc%26d%3D2026-09-15%26p%3D1">Xでシェアする</a>
+  <div class="sub">投稿にはこのカードが自動で付きます</div>
 </section>
 
 <footer>

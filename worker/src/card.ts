@@ -289,11 +289,11 @@ function embedSvg(
   return `<img src="${src}" width="${width}" height="${height}" alt="${escapeHtml(alt)}" style="width:${width}px;height:${height}px"/>`;
 }
 
-/** 六角形レーダー 380x370。中心 (190,185)・1目盛 20px・最大半径 100px。 */
+/** 六角形レーダー 400x400。中心 (200,200)・1目盛 30px・最大半径 150px。 */
 function radarFigure(values: number[], mode: SvgMode): string {
-  const cx = 190;
-  const cy = 185;
-  const unit = 20;
+  const cx = 200;
+  const cy = 200;
+  const unit = 30;
   const angle = (i: number): number => ((-90 + i * 60) * Math.PI) / 180;
   const point = (i: number, r: number): [number, number] => [
     cx + r * Math.cos(angle(i)),
@@ -317,23 +317,23 @@ function radarFigure(values: number[], mode: SvgMode): string {
     .join('');
 
   const vertices = values.map((v, i) => point(i, unit * v));
-  const shape = `<polygon points="${vertices.map((p) => p.map(num).join(',')).join(' ')}" fill="${NAVY}" fill-opacity="0.22" stroke="${NAVY}" stroke-width="2" stroke-linejoin="round"/>`;
+  const shape = `<polygon points="${vertices.map((p) => p.map(num).join(',')).join(' ')}" fill="${NAVY}" fill-opacity="0.22" stroke="${NAVY}" stroke-width="2.5" stroke-linejoin="round"/>`;
   const dots = vertices
-    .map(([x, y]) => `<circle cx="${num(x)}" cy="${num(y)}" r="4" fill="${NAVY}"/>`)
+    .map(([x, y]) => `<circle cx="${num(x)}" cy="${num(y)}" r="5" fill="${NAVY}"/>`)
     .join('');
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="370" viewBox="0 0 380 370">${grid}${axes}${shape}${dots}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">${grid}${axes}${shape}${dots}</svg>`;
   const alt = AXES.map((name, i) => `${name}${values[i]}`).join(' ');
-  return embedSvg(svg, 380, 370, `6軸レーダー ${alt}`, mode);
+  return embedSvg(svg, 400, 400, `6軸レーダー ${alt}`, mode);
 }
 
-/** 進捗リング 210x210。8分割・到達分 navy・部分は半分 navy・残り薄ボーダー。 */
+/** 進捗リング 270x270。8分割・到達分 navy・部分は半分 navy・残り薄ボーダー。 */
 function ringFigure(level: number, partial: boolean, mode: SvgMode): string {
-  const cx = 105;
-  const cy = 105;
-  const r = 96;
-  const stroke = 16;
-  const gap = 3;
+  const cx = 135;
+  const cy = 135;
+  const r = 120;
+  const stroke = 30;
+  const gap = 4;
 
   const at = (deg: number): [number, number] => {
     const rad = (deg * Math.PI) / 180;
@@ -361,8 +361,8 @@ function ringFigure(level: number, partial: boolean, mode: SvgMode): string {
     }
   }
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="210" height="210" viewBox="0 0 210 210">${segments.join('')}</svg>`;
-  return embedSvg(svg, 210, 210, `進捗リング レベル ${level} / 8`, mode);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="270" height="270" viewBox="0 0 270 270">${segments.join('')}</svg>`;
+  return embedSvg(svg, 270, 270, `進捗リング レベル ${level} / 8`, mode);
 }
 
 /* ============================================================
@@ -394,39 +394,46 @@ const box = (decls: Record<string, string>, inner: string): string =>
 const textBox = (decls: Record<string, string>, text: string): string =>
   box(decls, escapeHtml(text));
 
+/** チップ 1枚。200x60・内側 padding 10px 14px（10+18+22+10 = 60 で高さが閉じる）。 */
 function chip(label: string, value: string, marginLeft: number): string {
   return box(
     {
       'flex-direction': 'column',
-      width: '180px',
+      width: '200px',
+      height: '60px',
       'box-sizing': 'border-box',
       'background-color': CHIP_BG,
       'border-radius': '10px',
-      padding: '12px 15px',
+      padding: '10px 14px',
       ...(marginLeft ? { 'margin-left': `${marginLeft}px` } : {}),
     },
-    textBox({ 'font-size': '14px', color: SUB, 'line-height': '20px' }, label) +
+    textBox({ 'font-size': '14px', color: SUB, 'line-height': '18px' }, label) +
       textBox(
         {
-          'font-size': '14px',
+          'font-size': '18px',
           'font-weight': '700',
           color: NAVY,
-          'line-height': '20px',
-          'margin-top': '2px',
+          'line-height': '22px',
         },
         value,
       ),
   );
 }
 
-/** レーダー軸名の位置（レーダー枠 380x370 の内側座標・中心 190,185 から 124px） */
-const AXIS_LABEL_POS: { left: number; top: number }[] = [
-  { left: 140, top: 46 }, // 文脈設計（上）
-  { left: 251, top: 110 }, // 積み上げ（右上）
-  { left: 251, top: 238 }, // 外部接続（右下）
-  { left: 140, top: 302 }, // ハーネス（下）
-  { left: 29, top: 238 }, // 無人化（左下）
-  { left: 29, top: 110 }, // 協調（左上）
+/**
+ * レーダー軸名の位置（カード座標）。
+ * レーダーの中心は (670, 318)・半径 150。軸名はその外側 28px（＝半径 178）に置く。
+ * 上下は中央揃え、右側は左端を、左側は右端をその点に合わせる（頂点の丸と重ねない）。
+ * 幅は 90px 固定（18px の全角4文字 = 72px が折り返さない最小限の余裕）。
+ */
+const AXIS_LABEL_W = 90;
+const AXIS_LABEL_POS: { left: number; top: number; align: string }[] = [
+  { left: 625, top: 114, align: 'center' }, // 文脈設計（上）
+  { left: 824, top: 216, align: 'flex-start' }, // 積み上げ（右上）
+  { left: 824, top: 394, align: 'flex-start' }, // 外部接続（右下）
+  { left: 625, top: 496, align: 'center' }, // ハーネス（下）
+  { left: 426, top: 394, align: 'flex-end' }, // 無人化（左下）
+  { left: 426, top: 216, align: 'flex-end' }, // 協調（左上）
 ];
 
 /**
@@ -441,148 +448,169 @@ export function cardMarkup(
 ): string {
   const lv = levelOf(p.level);
 
-  // 左上: ブランド
-  const brand = box(
-    { position: 'absolute', left: '48px', top: '48px', 'flex-direction': 'column' },
-    textBox(
-      { 'font-size': '20px', 'font-weight': '700', color: NAVY, 'line-height': '26px' },
-      BRAND_TITLE,
-    ) +
-      textBox(
-        { 'font-size': '14px', color: NOTE, 'line-height': '20px', 'margin-top': '6px' },
-        REPO_LABEL,
-      ),
+  // 左上: ブランド（タイトルと URL はそれぞれ座標で置く）
+  const brandTitle = textBox(
+    {
+      position: 'absolute',
+      left: '40px',
+      top: '34px',
+      width: '800px',
+      'font-size': '28px',
+      'font-weight': '700',
+      color: NAVY,
+      'line-height': '36px',
+    },
+    BRAND_TITLE,
+  );
+  const brandUrl = textBox(
+    {
+      position: 'absolute',
+      left: '40px',
+      top: '72px',
+      width: '600px',
+      'font-size': '16px',
+      color: NOTE,
+      'line-height': '22px',
+    },
+    REPO_LABEL,
   );
 
-  // 右上: ランクバッジ
+  // 右上: ランクバッジ 250x130
   const badge = box(
     {
       position: 'absolute',
-      right: '48px',
-      top: '36px',
-      width: '205px',
+      right: '40px',
+      top: '30px',
+      width: '250px',
+      height: '130px',
       'box-sizing': 'border-box',
       'flex-direction': 'column',
       'align-items': 'center',
+      'justify-content': 'center',
       'background-color': NAVY_BG,
-      'border-radius': '14px',
-      padding: '14px',
+      'border-radius': '16px',
     },
     textBox(
-      { 'font-size': '12px', color: SUB, 'line-height': '16px' },
+      { 'font-size': '14px', color: SUB, 'line-height': '20px' },
       'エンジニアランク',
     ) +
       textBox(
-        { 'font-size': '56px', 'font-weight': '800', color: NAVY, 'line-height': '64px' },
+        { 'font-size': '72px', 'font-weight': '800', color: NAVY, 'line-height': '72px' },
         p.rank,
       ) +
       textBox(
-        { 'font-size': '18px', 'font-weight': '700', color: NAVY, 'line-height': '24px' },
+        { 'font-size': '22px', 'font-weight': '700', color: NAVY, 'line-height': '30px' },
         RANK_LABELS[p.rank],
       ),
   );
 
-  // 左中央: レベル
-  const levelBlock = box(
+  // 左: レベル（数字・英名・和名・一言サマリ）
+  const levelNum = textBox(
     {
       position: 'absolute',
-      left: '48px',
-      top: '160px',
+      left: '40px',
+      top: '112px',
       width: '460px',
-      'flex-direction': 'column',
+      'font-size': '108px',
+      'font-weight': '800',
+      color: NAVY,
+      'letter-spacing': '-4px',
+      'line-height': '108px',
     },
-    textBox(
-      {
-        'font-size': '82px',
-        'font-weight': '800',
-        color: NAVY,
-        'letter-spacing': '-3px',
-        'line-height': '88px',
-      },
-      `レベル ${p.level}`,
-    ) +
-      textBox(
-        {
-          'font-size': '26px',
-          'font-weight': '700',
-          color: TEXT,
-          'line-height': '34px',
-          'margin-top': '8px',
-        },
-        lv.en,
-      ) +
-      textBox(
-        { 'font-size': '16px', color: SUB, 'line-height': '22px', 'margin-top': '2px' },
-        lv.ja,
-      ) +
-      textBox(
-        { 'font-size': '16px', color: TEXT, 'line-height': '22px', 'margin-top': '8px' },
-        lv.summary,
-      ),
+    `レベル ${p.level}`,
+  );
+  const levelEn = textBox(
+    {
+      position: 'absolute',
+      left: '40px',
+      top: '232px',
+      width: '420px',
+      'font-size': '30px',
+      'font-weight': '700',
+      color: TEXT,
+      'line-height': '38px',
+    },
+    lv.en,
+  );
+  const levelJa = textBox(
+    {
+      position: 'absolute',
+      left: '40px',
+      top: '272px',
+      width: '420px',
+      'font-size': '18px',
+      color: SUB,
+      'line-height': '26px',
+    },
+    lv.ja,
+  );
+  const levelSummary = textBox(
+    {
+      position: 'absolute',
+      left: '40px',
+      top: '302px',
+      width: '420px',
+      'font-size': '18px',
+      color: TEXT,
+      'line-height': '26px',
+    },
+    lv.summary,
   );
 
-  // チップ 2x2
+  // 左: チップ 2x2（200x60・横 gap 12・縦 gap 10）
   const chipRow = (a: number, b: number, marginTop: number): string =>
     box(
       { 'flex-direction': 'row', ...(marginTop ? { 'margin-top': `${marginTop}px` } : {}) },
       chip(CHIP_AXES[a].label, chipValue(p.values[CHIP_AXES[a].index]), 0) +
-        chip(CHIP_AXES[b].label, chipValue(p.values[CHIP_AXES[b].index]), 10),
+        chip(CHIP_AXES[b].label, chipValue(p.values[CHIP_AXES[b].index]), 12),
     );
   const chips = box(
-    { position: 'absolute', left: '48px', top: '360px', 'flex-direction': 'column' },
+    { position: 'absolute', left: '40px', top: '360px', 'flex-direction': 'column' },
     chipRow(0, 1, 0) + chipRow(2, 3, 10),
   );
 
-  // 中央: レーダー
+  // 中央: レーダー 400x400（中心 670,318・半径 150）
+  const radar = box(
+    {
+      position: 'absolute',
+      left: '470px',
+      top: '118px',
+      width: '400px',
+      height: '400px',
+    },
+    radarFigure(p.values, svgMode),
+  );
+  // 軸名はカード座標で置く（レーダー枠からはみ出すため）。
+  // satori は z-index を無視するので、重ね順は記述順＝レーダーの後で決める。
   const axisLabels = AXES.map((name, i) =>
     textBox(
       {
         position: 'absolute',
         left: `${AXIS_LABEL_POS[i].left}px`,
         top: `${AXIS_LABEL_POS[i].top}px`,
-        width: '100px',
-        height: '22px',
+        width: `${AXIS_LABEL_W}px`,
+        height: '26px',
         'align-items': 'center',
-        'justify-content': 'center',
-        'font-size': '15px',
+        'justify-content': AXIS_LABEL_POS[i].align,
+        'font-size': '18px',
         'font-weight': '700',
         color: TEXT,
       },
       name,
     ),
   ).join('');
-  // 図の上に軸名を重ねる。satori は z-index を無視するので、重ね順は記述順で決める。
-  const radar = box(
-    {
-      position: 'absolute',
-      left: '465px',
-      top: '171px',
-      width: '380px',
-      height: '370px',
-    },
-    box(
-      {
-        position: 'absolute',
-        left: '0px',
-        top: '0px',
-        width: '380px',
-        height: '370px',
-      },
-      radarFigure(p.values, svgMode),
-    ) + axisLabels,
-  );
 
-  // 右: 進捗リング
+  // 右: 進捗リング 270x270
   const ring = box(
     {
       position: 'absolute',
-      right: '46px',
-      top: '259px',
-      width: '210px',
-      height: '210px',
+      right: '40px',
+      top: '200px',
+      width: '270px',
+      height: '270px',
     },
     box(
-      { position: 'absolute', left: '0px', top: '0px', width: '210px', height: '210px' },
+      { position: 'absolute', left: '0px', top: '0px', width: '270px', height: '270px' },
       ringFigure(p.level, p.partial, svgMode),
     ) +
       box(
@@ -590,18 +618,18 @@ export function cardMarkup(
           position: 'absolute',
           left: '0px',
           top: '0px',
-          width: '210px',
-          height: '210px',
+          width: '270px',
+          height: '270px',
           'flex-direction': 'column',
           'align-items': 'center',
           'justify-content': 'center',
         },
         textBox(
-          { 'font-size': '96px', 'font-weight': '800', color: NAVY, 'line-height': '100px' },
+          { 'font-size': '120px', 'font-weight': '800', color: NAVY, 'line-height': '120px' },
           String(p.level),
         ) +
           textBox(
-            { 'font-size': '16px', color: NOTE, 'line-height': '22px', 'margin-top': '2px' },
+            { 'font-size': '20px', color: NOTE, 'line-height': '26px', 'margin-top': '4px' },
             '/ 8',
           ),
       ),
@@ -611,15 +639,15 @@ export function cardMarkup(
   const cta = textBox(
     {
       position: 'absolute',
-      left: '48px',
-      bottom: '63px',
+      left: '40px',
+      top: '504px',
       'background-color': NAVY,
       color: WHITE,
-      'border-radius': '9px',
-      padding: '13px 22px',
-      'font-size': '15px',
+      'border-radius': '10px',
+      padding: '14px 26px',
+      'font-size': '18px',
       'font-weight': '700',
-      'line-height': '21px',
+      'line-height': '26px',
     },
     CTA_TEXT,
   );
@@ -628,11 +656,11 @@ export function cardMarkup(
   const foot = textBox(
     {
       position: 'absolute',
-      left: '48px',
-      bottom: '28px',
-      'font-size': '13px',
+      left: '40px',
+      top: '588px',
+      'font-size': '14px',
       color: FOOT,
-      'line-height': '18px',
+      'line-height': '20px',
     },
     `判定日 ${p.date} ・ 判定ツール ${TOOL_NAMES[p.tool]} ・ ${HASHTAG}`,
   );
@@ -652,7 +680,19 @@ export function cardMarkup(
       color: TEXT,
       overflow: 'hidden',
     },
-    brand + badge + levelBlock + chips + radar + ring + cta + foot,
+    brandTitle +
+      brandUrl +
+      badge +
+      levelNum +
+      levelEn +
+      levelJa +
+      levelSummary +
+      chips +
+      radar +
+      axisLabels +
+      ring +
+      cta +
+      foot,
   );
 }
 

@@ -39,14 +39,28 @@
 
 `t` の表示名は cc=Claude Code, codex=Codex, cursor=Cursor, gemini=Gemini CLI, copilot=Copilot CLI, other=AI。
 
-検証に通らない値は 400（本文に理由を日本語で書く）。日本語フォントを取得できないときは 500（本文に理由）。
+検証に通らない値は 400（本文に理由を日本語で書く）。描画に失敗したときは 500（本文に理由）。
+
+## 初回表示を速くするための作り
+
+X のクローラーは結果 URL を初めて踏んだときにカード画像を取りに来る。ここが遅いと投稿画面に
+カードが出ないので、次の2段構えにしている。
+
+1. **フォントをバンドルに同梱する。** 実行時に Google Fonts へ出て行かない（往復ゼロ）。
+   → 下の「日本語フォント」
+2. **生成した応答を Cache API に載せる。** キーはクエリまで含めた完全な URL。`/r` と `/card.png`
+   の両方でヒットすれば即返す。生成後に `ctx.waitUntil()` で書き込む。400 / 404 は載せない。
+
+Cache API は独自ドメインやルートに載せた Worker で確実に効く。`workers.dev` やダッシュボードの
+プレビューでは効かないことがあるので、そこでは 1 の同梱フォントだけが効いている状態になる。
 
 ## ローカル起動
 
 ```bash
 cd worker
 npm install
-npx wrangler dev        # http://localhost:8787
+bash scripts/fetch-fonts.sh   # 初回のみ（src/fonts/*.ttf が無いとき）
+npx wrangler dev              # http://localhost:8787
 ```
 
 動作確認:
@@ -68,8 +82,8 @@ curl -s -o /dev/null -w '%{http_code}\n' "http://localhost:8787/r?l=7&v=5,5,4"
 
 型チェックは `npx tsc --noEmit`。
 
-`wrangler dev` はローカルからインターネットに出る。カード画像の生成には Google Fonts への
-アクセスが要るため、オフラインでは `/card.png` が 500 になる。
+フォントは同梱なので、`wrangler dev` 中に外部へ出る通信は無い（オフラインでも `/card.png` が返る）。
+外へ出るのは `scripts/fetch-fonts.sh` を実行したときだけ。
 
 ## デプロイ
 
@@ -88,9 +102,12 @@ npx wrangler deploy
 
 | ファイル | 役割 |
 | --- | --- |
-| `src/index.ts` | ルーティング。レスポンスヘッダとエラー応答 |
+| `src/index.ts` | ルーティング。Cache API・レスポンスヘッダ・エラー応答 |
 | `src/card.ts` | レベル表などの固定テーブル、クエリ検証、カードのマークアップ生成、結果ページ HTML |
-| `src/fonts.ts` | Google Fonts の動的サブセット取得と Cache API へのキャッシュ |
+| `src/fonts.ts` | 同梱した `.ttf` を satori 用のフォント定義にして返すだけ |
+| `src/fonts/*.ttf` | 同梱する Noto Sans JP のサブセット（生成物。`scripts/fetch-fonts.sh` が作る） |
+| `src/types.d.ts` | `import ... from './fonts/*.ttf'` が `ArrayBuffer` であることの型宣言 |
+| `scripts/fetch-fonts.sh` | Google Fonts からサブセットを取得して `src/fonts/` に置く（ビルド時に1回） |
 
 ### カードのマークアップを1本にしている理由
 
@@ -106,11 +123,28 @@ data URI 画像へ変換するため、PNG 側を最初から `<img>` にして�
 
 ### 日本語フォント
 
-Google Fonts の css2 を `text=` 付きで、woff2 を知らない旧 User-Agent で叩くと TTF の URL が返る。
-その URL から実体を取得して Satori に渡す。
+**実行時には取得しない。`src/fonts/NotoSansJP-400.ttf` と `-700.ttf` をバンドルに同梱する。**
 
-`text=` に渡す文字集合は、カードに出得る文字（固定テーブルの全レベル名・ランク・ツール名・
-ラベル・数字・記号）から起動時に組み立てた固定の集合。リクエストごとに変えないので、
-CSS と TTF がどちらも Cache API に1回だけ載る。
+`wrangler.jsonc` の `rules`（`{ "type": "Data", "globs": ["**/*.ttf"] }`）で `.ttf` をバイナリとして
+取り込む設定にしてあるので、`import font400 from './fonts/NotoSansJP-400.ttf'` が `ArrayBuffer` で
+入ってくる。それをそのまま Satori に渡す。ネットワーク往復もキャッシュミスも無いので、
+X のクローラーが最初に踏んだリクエストでも描画だけで済む。
 
-取得に失敗したら握りつぶさず 500 を返し、本文に理由を書く。
+`.ttf` の作り方（`scripts/fetch-fonts.sh` がやること）:
+
+1. `src/card.ts` の `FONT_TEXT`（カードに出得る文字を固定テーブルから組み立てた集合・現在 165 文字）を
+   Node の型ストリップでそのまま評価して取り出す
+2. Google Fonts の css2 を `text=<その集合>` 付きで、woff / woff2 を知らない旧 User-Agent
+   （Android 2.2 相当）で叩く。すると `format('truetype')` の URL が返る
+3. weight 400 / 700 の実体を落として `src/fonts/` に置く（TTF のマジックナンバーまで検証する）
+
+```bash
+bash scripts/fetch-fonts.sh   # = npm run fonts
+```
+
+サブセットなので 2 ファイルで合わせて 100 KB 強にしかならない。
+
+> **カードの文言を増やしたら `scripts/fetch-fonts.sh` を再実行すること。**
+> `FONT_TEXT` に無い文字は同梱フォントに入っていないので、描画すると豆腐（□）になる。
+> `card.ts` の固定テーブル（`LEVELS` / `RANK_LABELS` / `TOOL_NAMES` / `AXES` など）や
+> `BRAND_TITLE` / `CTA_TEXT` を編集したときが対象。`FONT_TEXT_SOURCES` に直接足した文字列も同じ。

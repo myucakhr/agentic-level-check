@@ -4,6 +4,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-09-15",
   "compatibility_flags": ["nodejs_compat"],
+  // 日本語フォント（src/fonts/*.ttf）をバイナリのままバンドルへ同梱する。
+  // import すると ArrayBuffer として受け取れる（型は src/types.d.ts で宣言）。
+  "rules": [{ "type": "Data", "globs": ["**/*.ttf"], "fallthrough": true }],
   "workers_dev": true,
   "observability": {
     "enabled": true

@@ -31,14 +31,14 @@
   }
 
   /* ===========================================================
-     1枚目: Xに貼るカード（1200 x 630 固定）
-     根拠のパス・件数・数値は載せない。位置は全て絶対配置で決める。
+     1枚目: Xに貼るカード（1200 x 630 固定・レイアウト v3）
+     根拠のパス・件数・数値は載せない。padding は使わず、位置は全て絶対座標で決める。
+     Xのタイムラインで縮小表示されても読めるよう、各要素を大きくして面を埋める。
      =========================================================== */
   #card {
     position: relative;
     width: 1200px;
     height: 630px;
-    padding: 48px;
     overflow: hidden;
     background: #fff;
     border: 1px solid #cfd8dc;
@@ -47,53 +47,66 @@
   }
 
   /* 左上 */
-  #card .brand { position: absolute; left: 48px; top: 48px; }
-  #card .brand-title { font-size: 20px; font-weight: 700; color: #1a5276; line-height: 1.3; }
-  #card .brand-url { font-size: 14px; color: #888; margin-top: 4px; }
+  #card .brand-title { position: absolute; left: 40px; top: 34px; width: 800px; font-size: 28px; font-weight: 700; color: #1a5276; line-height: 36px; }
+  #card .brand-url   { position: absolute; left: 40px; top: 72px; width: 600px; font-size: 16px; color: #888; line-height: 22px; }
 
-  /* 右上: ランクバッジ */
+  /* 右上: ランクバッジ 250x130 */
   #card .rank {
-    position: absolute; right: 48px; top: 36px;
-    width: 205px; text-align: center;
-    background: #eaf2f8; border-radius: 14px; padding: 14px;
+    position: absolute; right: 40px; top: 30px;
+    width: 250px; height: 130px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #eaf2f8; border-radius: 16px;
   }
-  #card .rank-caption { font-size: 12px; color: #555; line-height: 1.4; }
-  #card .rank-letter { font-size: 56px; font-weight: 800; color: #1a5276; line-height: 1.05; }
-  #card .rank-word { font-size: 18px; font-weight: 700; color: #1a5276; line-height: 1.4; }
+  #card .rank-caption { font-size: 14px; color: #555; line-height: 20px; }
+  #card .rank-letter { font-size: 72px; font-weight: 800; color: #1a5276; line-height: 72px; }
+  #card .rank-word { font-size: 22px; font-weight: 700; color: #1a5276; line-height: 30px; }
 
-  /* 左中央: レベル */
-  #card .level { position: absolute; left: 48px; top: 160px; width: 460px; }
-  #card .level-num { font-size: 82px; font-weight: 800; color: #1a5276; letter-spacing: -3px; line-height: 1; }
-  #card .level-en { font-size: 26px; font-weight: 700; color: #232629; line-height: 1.3; margin-top: 6px; }
-  #card .level-ja { font-size: 16px; color: #555; line-height: 1.4; margin-top: 4px; }
-  #card .level-summary { font-size: 16px; color: #232629; line-height: 1.5; margin-top: 8px; }
+  /* 左: レベル */
+  #card .level-num     { position: absolute; left: 40px; top: 112px; width: 460px; font-size: 108px; font-weight: 800; color: #1a5276; letter-spacing: -4px; line-height: 108px; }
+  #card .level-en      { position: absolute; left: 40px; top: 232px; width: 420px; font-size: 30px; font-weight: 700; color: #232629; line-height: 38px; }
+  #card .level-ja      { position: absolute; left: 40px; top: 272px; width: 420px; font-size: 18px; color: #555; line-height: 26px; }
+  #card .level-summary { position: absolute; left: 40px; top: 302px; width: 420px; font-size: 18px; color: #232629; line-height: 26px; }
 
-  /* 左: チップ 2x2 */
+  /* 左: チップ 2x2（200x60・横 gap 12・縦 gap 10。右端は x=452） */
   #card .chips {
-    position: absolute; left: 48px; top: 370px;
-    display: grid; grid-template-columns: 180px 180px; gap: 10px;
+    position: absolute; left: 40px; top: 360px;
+    display: grid; grid-template-columns: 200px 200px; column-gap: 12px; row-gap: 10px;
   }
-  #card .chip { background: #f4f6f7; border-radius: 10px; padding: 12px 15px; }
-  #card .chip-label { font-size: 14px; color: #555; line-height: 1.4; }
-  #card .chip-value { font-size: 14px; font-weight: 700; color: #1a5276; line-height: 1.4; margin-top: 2px; }
+  #card .chip { height: 60px; background: #f4f6f7; border-radius: 10px; padding: 10px 14px; }
+  #card .chip-label { font-size: 14px; color: #555; line-height: 18px; }
+  #card .chip-value { font-size: 18px; font-weight: 700; color: #1a5276; line-height: 22px; }
 
-  /* 中央: レーダー / 右: 進捗リング */
-  #card .radar { position: absolute; left: 465px; top: 171px; }
-  #card .ring  { position: absolute; right: 46px; top: 259px; width: 210px; height: 210px; }
+  /* 中央: レーダー 400x400（中心 670,318・半径 150） */
+  #card .radar { position: absolute; left: 470px; top: 118px; width: 400px; height: 400px; }
+
+  /* レーダーの軸名。頂点の外側 28px（＝半径 178）に置く。カード座標で指定する。
+     上下は中央揃え、右側は左端を、左側は右端をその点に合わせる。
+     左側の軸名は x=462 から始まり、チップの右端 x=452 と重ならない。 */
+  #card .axis {
+    position: absolute; width: 90px; height: 26px;
+    display: flex; align-items: center;
+    font-size: 18px; font-weight: 700; color: #232629;
+  }
+  #card .axis-c { justify-content: center; }
+  #card .axis-s { justify-content: flex-start; }
+  #card .axis-e { justify-content: flex-end; }
+
+  /* 右: 進捗リング 270x270（中心 1025,335） */
+  #card .ring  { position: absolute; right: 40px; top: 200px; width: 270px; height: 270px; }
   #card .ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  #card .ring-num .n { font-size: 96px; font-weight: 800; color: #1a5276; line-height: 1; }
-  #card .ring-num .d { font-size: 16px; color: #888; margin-top: 4px; }
+  #card .ring-num .n { font-size: 120px; font-weight: 800; color: #1a5276; line-height: 120px; }
+  #card .ring-num .d { font-size: 20px; color: #888; line-height: 26px; margin-top: 4px; }
 
   /* 左下: 帯 */
   #card .cta {
-    position: absolute; left: 48px; bottom: 63px;
+    position: absolute; left: 40px; top: 504px;
     background: #1a5276; color: #fff;
-    border-radius: 9px; padding: 13px 22px;
-    font-size: 15px; font-weight: 700; line-height: 1.2;
+    border-radius: 10px; padding: 14px 26px;
+    font-size: 18px; font-weight: 700; line-height: 26px;
   }
 
   /* 最下部の1行 */
-  #card .card-foot { position: absolute; left: 48px; bottom: 28px; font-size: 13px; color: #9aa7b3; line-height: 1.4; }
+  #card .card-foot { position: absolute; left: 40px; top: 588px; font-size: 14px; color: #9aa7b3; line-height: 20px; }
 
   /* ===========================================================
      2枚目以降: 根拠・次の一手・シェア
@@ -157,10 +170,8 @@
      ============================================================ -->
 <section id="card">
 
-  <div class="brand">
-    <div class="brand-title">Agentic Engineering 8段階診断</div>
-    <div class="brand-url">github.com/myucakhr/agentic-level-check</div>
-  </div>
+  <div class="brand-title">Agentic Engineering 8段階診断</div>
+  <div class="brand-url">github.com/myucakhr/agentic-level-check</div>
 
   <!-- ランク対応: 1〜2 = D 入門 / 3〜4 = C 積み上げ中 / 5〜6 = B 仕組み化 / 7 = A 無人化 / 8 = S 自律 -->
   <div class="rank">
@@ -169,12 +180,10 @@
     <div class="rank-word">無人化</div>
   </div>
 
-  <div class="level">
-    <div class="level-num">レベル 7</div>
-    <div class="level-en">Background Agents</div>
-    <div class="level-ja">無人実行</div>
-    <div class="level-summary">見ていない時間もエージェントが回る</div>
-  </div>
+  <div class="level-num">レベル 7</div>
+  <div class="level-en">Background Agents</div>
+  <div class="level-ja">無人実行</div>
+  <div class="level-summary">見ていない時間もエージェントが回る</div>
 
   <!-- 値の語彙は3つだけ: 0〜1 = 未着手 / 2〜3 = あり / 4〜5 = 定着 -->
   <div class="chips">
@@ -197,68 +206,69 @@
   </div>
 
   <!-- 六角形レーダー
-       中心 (190,185) / 1目盛 20px / 最大半径 100px（値5）
+       枠 400x400 / 中心 (200,200) / 1目盛 30px / 最大半径 150px（値5）
        軸は上から時計回りに 文脈設計・積み上げ・外部接続・ハーネス・無人化・協調
-       頂点座標 = 中心 + 20 * 値 * (cosθ, sinθ)、θ は -90 度から 60 度ずつ -->
+       頂点座標 = 中心 + 30 * 値 * (cosθ, sinθ)、θ は -90 度から 60 度ずつ
+       軸名はSVGの外に出るので、下の .axis（カード座標の div）で描く -->
   <div class="radar">
-    <svg width="380" height="370" viewBox="0 0 380 370" role="img" aria-label="6軸レーダーチャート 文脈設計5 積み上げ5 外部接続4 ハーネス4 無人化4 協調2">
+    <svg width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="6軸レーダーチャート 文脈設計5 積み上げ5 外部接続4 ハーネス4 無人化4 協調2">
 
       <!-- 目盛り 5段 -->
-      <polygon points="190,165 207.32,175 207.32,195 190,205 172.68,195 172.68,175" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,145 224.64,165 224.64,205 190,225 155.36,205 155.36,165" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,125 241.96,155 241.96,215 190,245 138.04,215 138.04,155" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,105 259.28,145 259.28,225 190,265 120.72,225 120.72,145" fill="none" stroke="#e1e7ec" stroke-width="1"/>
-      <polygon points="190,85 276.60,135 276.60,235 190,285 103.40,235 103.40,135" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="200,170 225.98,185 225.98,215 200,230 174.02,215 174.02,185" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="200,140 251.96,170 251.96,230 200,260 148.04,230 148.04,170" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="200,110 277.94,155 277.94,245 200,290 122.06,245 122.06,155" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="200,80 303.92,140 303.92,260 200,320 96.08,260 96.08,140" fill="none" stroke="#e1e7ec" stroke-width="1"/>
+      <polygon points="200,50 329.9,125 329.9,275 200,350 70.1,275 70.1,125" fill="none" stroke="#e1e7ec" stroke-width="1"/>
 
       <!-- 軸線 -->
-      <line x1="190" y1="185" x2="190" y2="85" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="185" x2="276.60" y2="135" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="185" x2="276.60" y2="235" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="185" x2="190" y2="285" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="185" x2="103.40" y2="235" stroke="#cfd8dc" stroke-width="1"/>
-      <line x1="190" y1="185" x2="103.40" y2="135" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="200" y1="200" x2="200" y2="50" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="200" y1="200" x2="329.9" y2="125" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="200" y1="200" x2="329.9" y2="275" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="200" y1="200" x2="200" y2="350" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="200" y1="200" x2="70.1" y2="275" stroke="#cfd8dc" stroke-width="1"/>
+      <line x1="200" y1="200" x2="70.1" y2="125" stroke="#cfd8dc" stroke-width="1"/>
 
       <!-- 値の多角形（文脈設計5 積み上げ5 外部接続4 ハーネス4 無人化4 協調2） -->
-      <polygon points="190,85 276.60,135 259.28,225 190,265 120.72,225 155.36,165"
-               fill="#1a5276" fill-opacity="0.22" stroke="#1a5276" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="200,50 329.9,125 303.92,260 200,320 96.08,260 148.04,170"
+               fill="#1a5276" fill-opacity="0.22" stroke="#1a5276" stroke-width="2.5" stroke-linejoin="round"/>
 
       <!-- 頂点の丸 -->
-      <circle cx="190" cy="85" r="4" fill="#1a5276"/>
-      <circle cx="276.60" cy="135" r="4" fill="#1a5276"/>
-      <circle cx="259.28" cy="225" r="4" fill="#1a5276"/>
-      <circle cx="190" cy="265" r="4" fill="#1a5276"/>
-      <circle cx="120.72" cy="225" r="4" fill="#1a5276"/>
-      <circle cx="155.36" cy="165" r="4" fill="#1a5276"/>
-
-      <!-- 軸名（外側・上から時計回り） -->
-      <text x="190" y="68"  text-anchor="middle" font-size="15" font-weight="700" fill="#232629">文脈設計</text>
-      <text x="288" y="141" text-anchor="start"  font-size="15" font-weight="700" fill="#232629">積み上げ</text>
-      <text x="288" y="241" text-anchor="start"  font-size="15" font-weight="700" fill="#232629">外部接続</text>
-      <text x="190" y="308" text-anchor="middle" font-size="15" font-weight="700" fill="#232629">ハーネス</text>
-      <text x="92"  y="241" text-anchor="end"    font-size="15" font-weight="700" fill="#232629">無人化</text>
-      <text x="92"  y="141" text-anchor="end"    font-size="15" font-weight="700" fill="#232629">協調</text>
+      <circle cx="200" cy="50" r="5" fill="#1a5276"/>
+      <circle cx="329.9" cy="125" r="5" fill="#1a5276"/>
+      <circle cx="303.92" cy="260" r="5" fill="#1a5276"/>
+      <circle cx="200" cy="320" r="5" fill="#1a5276"/>
+      <circle cx="96.08" cy="260" r="5" fill="#1a5276"/>
+      <circle cx="148.04" cy="170" r="5" fill="#1a5276"/>
 
     </svg>
   </div>
 
+  <!-- 軸名（外側・上から時計回り）。座標はカード基準 -->
+  <div class="axis axis-c" style="left: 625px; top: 114px;">文脈設計</div>
+  <div class="axis axis-s" style="left: 824px; top: 216px;">積み上げ</div>
+  <div class="axis axis-s" style="left: 824px; top: 394px;">外部接続</div>
+  <div class="axis axis-c" style="left: 625px; top: 496px;">ハーネス</div>
+  <div class="axis axis-e" style="left: 426px; top: 394px;">無人化</div>
+  <div class="axis axis-e" style="left: 426px; top: 216px;">協調</div>
+
   <!-- 進捗リング（8分割）
-       中心 (105,105) / 半径 88 / 線幅 14 / セグメント間に 4 度の隙間
+       枠 270x270 / 中心 (135,135) / 半径 120 / 線幅 30 / セグメント間に 4 度の隙間
        到達分を navy で塗る。部分達成のレベルは半分だけ navy にする。
        この見本は 1〜7 が到達、8 が部分達成。 -->
   <div class="ring">
-    <svg width="210" height="210" viewBox="0 0 210 210" role="img" aria-label="レベル 7 / 8（レベル8は部分達成）">
+    <svg width="270" height="270" viewBox="0 0 270 270" role="img" aria-label="レベル 7 / 8（レベル8は部分達成）">
 
-      <path d="M 108.07 17.05 A 88 88 0 0 1 165.02 40.64"   fill="none" stroke="#1a5276" stroke-width="14"/>
-      <path d="M 169.36 44.98 A 88 88 0 0 1 192.95 101.93"  fill="none" stroke="#1a5276" stroke-width="14"/>
-      <path d="M 192.95 108.07 A 88 88 0 0 1 169.36 165.02" fill="none" stroke="#1a5276" stroke-width="14"/>
-      <path d="M 165.02 169.36 A 88 88 0 0 1 108.07 192.95" fill="none" stroke="#1a5276" stroke-width="14"/>
-      <path d="M 101.93 192.95 A 88 88 0 0 1 44.98 169.36"  fill="none" stroke="#1a5276" stroke-width="14"/>
-      <path d="M 40.64 165.02 A 88 88 0 0 1 17.05 108.07"   fill="none" stroke="#1a5276" stroke-width="14"/>
-      <path d="M 17.05 101.93 A 88 88 0 0 1 40.64 44.98"    fill="none" stroke="#1a5276" stroke-width="14"/>
+      <path d="M 143.37 15.29 A 120 120 0 0 1 213.73 44.43"   fill="none" stroke="#1a5276" stroke-width="30"/>
+      <path d="M 225.57 56.27 A 120 120 0 0 1 254.71 126.63"  fill="none" stroke="#1a5276" stroke-width="30"/>
+      <path d="M 254.71 143.37 A 120 120 0 0 1 225.57 213.73" fill="none" stroke="#1a5276" stroke-width="30"/>
+      <path d="M 213.73 225.57 A 120 120 0 0 1 143.37 254.71" fill="none" stroke="#1a5276" stroke-width="30"/>
+      <path d="M 126.63 254.71 A 120 120 0 0 1 56.27 225.57"  fill="none" stroke="#1a5276" stroke-width="30"/>
+      <path d="M 44.43 213.73 A 120 120 0 0 1 15.29 143.37"   fill="none" stroke="#1a5276" stroke-width="30"/>
+      <path d="M 15.29 126.63 A 120 120 0 0 1 44.43 56.27"    fill="none" stroke="#1a5276" stroke-width="30"/>
 
-      <!-- 8番目: 前半が navy（部分）、後半が薄navy -->
-      <path d="M 44.98 40.64 A 88 88 0 0 1 71.32 23.70"     fill="none" stroke="#1a5276" stroke-width="14"/>
-      <path d="M 71.32 23.70 A 88 88 0 0 1 101.93 17.05"    fill="none" stroke="#eaf2f8" stroke-width="14"/>
+      <!-- 8番目: 前半が navy（部分）、後半が薄ボーダー -->
+      <path d="M 56.27 44.43 A 120 120 0 0 1 89.08 24.13"     fill="none" stroke="#1a5276" stroke-width="30"/>
+      <path d="M 89.08 24.13 A 120 120 0 0 1 126.63 15.29"    fill="none" stroke="#e1e7ec" stroke-width="30"/>
 
     </svg>
     <div class="ring-num"><div class="n">7</div><div class="d">/ 8</div></div>

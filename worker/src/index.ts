@@ -6,17 +6,16 @@
  *   GET /card.png  → 1200x630 のカード画像
  *
  * 保存しない・ログを取らない。判定値は全てクエリに乗っている。
+ *
+ * X のクローラーは結果 URL を初めて踏んだときにカード画像を取りに来るので、
+ * 初回（キャッシュが空）の応答が遅いと投稿画面にカードが出ない。そのため
+ *   - フォントはバンドルに同梱（実行時の Google Fonts 往復をゼロにする）
+ *   - 生成した応答は Cache API に載せて 2 回目以降を即返す
+ * の 2 段構えにしている。
  */
 import { ImageResponse } from 'workers-og';
-import {
-  FONT_STACK_PNG,
-  FONT_TEXT,
-  REPO_URL,
-  cardMarkup,
-  pageHtml,
-  parseParams,
-} from './card';
-import { type OgFont, loadFonts } from './fonts';
+import { FONT_STACK_PNG, REPO_URL, cardMarkup, pageHtml, parseParams } from './card';
+import { FONTS } from './fonts';
 
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 630;
@@ -32,6 +31,14 @@ function textResponse(body: string, status: number): Response {
   });
 }
 
+/**
+ * Cache API のキー。クエリまで含めた完全な URL をそのまま使う
+ * （判定値は全てクエリにあるので、URL が一致すれば中身も一致する）。
+ */
+function cacheKeyFor(url: URL): Request {
+  return new Request(url.toString(), { method: 'GET' });
+}
+
 export default {
   async fetch(request: Request, _env: unknown, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -40,54 +47,56 @@ export default {
       return Response.redirect(REPO_URL, 302);
     }
 
-    if (url.pathname === '/r') {
-      const parsed = parseParams(url.searchParams);
-      if (!parsed.ok) return textResponse(parsed.message, 400);
+    if (url.pathname !== '/r' && url.pathname !== '/card.png') {
+      return textResponse('Not Found', 404);
+    }
 
+    const cache = caches.default;
+    const key = cacheKeyFor(url);
+    const hit = await cache.match(key);
+    if (hit) return hit;
+
+    const parsed = parseParams(url.searchParams);
+    if (!parsed.ok) return textResponse(parsed.message, 400);
+
+    if (url.pathname === '/r') {
       const selfUrl = `${url.origin}/r${url.search}`;
       const imageUrl = `${url.origin}/card.png${url.search}`;
-      return new Response(pageHtml(parsed.params, selfUrl, imageUrl), {
+      const response = new Response(pageHtml(parsed.params, selfUrl, imageUrl), {
         headers: {
           'content-type': 'text/html; charset=utf-8',
           'cache-control': SHARE_CACHE,
         },
       });
+      ctx.waitUntil(cache.put(key, response.clone()));
+      return response;
     }
 
-    if (url.pathname === '/card.png') {
-      const parsed = parseParams(url.searchParams);
-      if (!parsed.ok) return textResponse(parsed.message, 400);
-
-      let fonts: OgFont[];
-      try {
-        fonts = await loadFonts(FONT_TEXT, ctx);
-      } catch (err) {
-        const reason = err instanceof Error ? err.message : String(err);
-        return textResponse(`日本語フォントを用意できなかったため画像を生成できません。\n${reason}`, 500);
-      }
-
-      // format は指定しない（workers-og の既定が PNG）
-      let image: Response;
-      try {
-        image = new ImageResponse(cardMarkup(parsed.params, FONT_STACK_PNG, 'img'), {
-          width: CARD_WIDTH,
-          height: CARD_HEIGHT,
-          fonts,
-        });
-      } catch (err) {
-        const reason = err instanceof Error ? err.message : String(err);
-        return textResponse(`カード画像の生成に失敗しました。\n${reason}`, 500);
-      }
-
-      return new Response(image.body, {
-        status: image.status,
-        headers: {
-          'content-type': 'image/png',
-          'cache-control': SHARE_CACHE,
-        },
+    // /card.png
+    // format は指定しない（workers-og の既定が PNG）。
+    // 描画は ImageResponse の中の ReadableStream で走るので、コンストラクタでは例外にならない。
+    // ここで最後まで読み切ってから返し、失敗を 500 として捕まえられるようにする
+    // （ついでにキャッシュへ入れられる形＝固定長のボディになる）。
+    let png: ArrayBuffer;
+    try {
+      const image = new ImageResponse(cardMarkup(parsed.params, FONT_STACK_PNG, 'img'), {
+        width: CARD_WIDTH,
+        height: CARD_HEIGHT,
+        fonts: FONTS,
       });
+      png = await image.arrayBuffer();
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      return textResponse(`カード画像の生成に失敗しました。\n${reason}`, 500);
     }
 
-    return textResponse('Not Found', 404);
+    const response = new Response(png, {
+      headers: {
+        'content-type': 'image/png',
+        'cache-control': SHARE_CACHE,
+      },
+    });
+    ctx.waitUntil(cache.put(key, response.clone()));
+    return response;
   },
 } satisfies ExportedHandler;
