@@ -10,5 +10,8 @@
   "workers_dev": true,
   "observability": {
     "enabled": true
-  }
+  },
+  // デプロイごとに変わる Version ID を Cache API のキーに混ぜて、
+  // 古いデプロイのキャッシュ結果を新デプロイが誤って返さないようにする。
+  "version_metadata": { "binding": "CF_VERSION_METADATA" }
 }
