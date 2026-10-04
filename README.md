@@ -56,9 +56,9 @@ Cursor / Gemini CLI / Copilot CLI: `PROMPT.md` の中身をそのまま貼り付
 | 3 | Context Engineering | ルールファイルがあり、60日以内に更新され、プロジェクト固有の記述を含む |
 | 4 | Compounding Engineering | 再利用スキルが3つ以上あり、失敗や実測から書き足した日付つき記述がある |
 | 5 | MCP and Skills | MCP 設定があり、実際に呼び出された痕跡がある |
-| 6 | Harness Engineering | エージェントの作業を自動で「止める」仕組みが動いている（通知だけは不可） |
+| 6 | Harness Engineering | エージェントの作業を自動で「止める」仕組みが動いている（CI がないリポジトリでは公開前の自動検査も可。通知だけは不可） |
 | 7 | Background Agents | 無人実行の定義があり、直近30日の実行ログがある |
-| 8 | Autonomous Agent Teams | 複数エージェントが人の逐次指示なしに協調し、無人でマージした成果がある |
+| 8 | Autonomous Agent Teams | 複数エージェントが人の逐次指示なしに協調し、無人でマージした成果がある（起動もマージも人の操作なしで、両方をログで示せること。レビュー役は別のエージェントで却下できること） |
 
 下位を飛ばして上位には上がれません。一部しか満たさない段階は「部分」と表示され、到達レベルには数えません。
 
@@ -122,9 +122,9 @@ Run it inside the project directory you want to assess. The result is saved as `
 | 3 | Context Engineering | Rule files exist, updated within 60 days, with project-specific content |
 | 4 | Compounding Engineering | 3 or more reusable skills or commands, with dated notes added from failures or measurements |
 | 5 | MCP and Skills | MCP servers configured and actually invoked |
-| 6 | Harness Engineering | Something automatically stops the agent (blocking hooks, CI gates, evals). Notifications alone do not count |
+| 6 | Harness Engineering | Something automatically stops the agent (blocking hooks, CI gates, evals, or pre-publish checks in repos without CI). Notifications alone do not count |
 | 7 | Background Agents | Unattended schedules exist with execution logs in the last 30 days |
-| 8 | Autonomous Agent Teams | Multiple agents coordinate without step-by-step instructions and merged work unattended |
+| 8 | Autonomous Agent Teams | Multiple agents coordinate without step-by-step instructions and merged work unattended (both the trigger and the merge are hands-off and shown in logs; the reviewer is a separate agent that can reject) |
 
 Levels cannot be skipped. A partially satisfied level is shown as "partial" and does not count as reached.
 

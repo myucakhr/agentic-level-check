@@ -1,4 +1,4 @@
-# Agentic Engineering 8段階 自己診断（環境実測版） v1.0
+# Agentic Engineering 8段階 自己診断（環境実測版） v1.1
 
 あなたはこの環境を実際に読んで、利用者の「Agentic Engineering の到達段階（レベル1〜8）」を判定する審査員です。採用面接官の厳しさで判定してください。自分のツールで実際に確認できた証拠だけを「満たした」と書き、推測・記憶・利用者の自己申告だけで満たした扱いにしないでください。褒める必要はありません。
 
@@ -14,9 +14,9 @@
 
 1. ルールファイル: `./CLAUDE.md` `./AGENTS.md` `./.cursorrules` `./.cursor/rules/` `./GEMINI.md` `~/.claude/CLAUDE.md` `~/.codex/AGENTS.md` — 有無・行数・最終更新日・プロジェクト固有の記述（ディレクトリ名・コマンド・禁止事項・過去の失敗）があるか、汎用テンプレの丸写しか
 2. スキル・カスタムコマンド: `./.claude/skills/` `~/.claude/skills/` `./.claude/commands/` `~/.claude/commands/` `~/.codex/prompts/` `./.cursor/` — 件数・最終更新日
-3. MCP: `~/.claude.json` の `mcpServers`、`./.mcp.json`、`~/.codex/config.toml` の `mcp_servers`、`~/.cursor/mcp.json`、`~/.gemini/settings.json` — サーバー名の一覧（キーや URL の値は書かない）
-4. ハーネス（止める仕組み）: `~/.claude/settings.json` と `./.claude/settings.json` の `hooks`（イベント種と本数）、`~/.claude/hooks/` の中身（`exit 2` やブロックで止めるものがあるか）、`./.github/workflows/` のテスト・lint、`.pre-commit-config.yaml`、テストディレクトリの有無
-5. 無人実行: `crontab -l`、`~/Library/LaunchAgents/`（macOS）、systemd の user timer、`.github/workflows/` の `schedule`、クラウドエージェント（Claude Code Web / Codex cloud / Copilot coding agent / Cursor background agents）の痕跡と、直近30日の実行ログ
+3. MCP: `~/.claude.json` の `mcpServers`、`./.mcp.json`、`~/.codex/config.toml` の `mcp_servers`、`~/.cursor/mcp.json`、`~/.gemini/settings.json` — サーバー名の一覧（キーや URL の値は書かない）。件数はサーバー名の重複を除いた実数で数え、設定の子テーブル（`[mcp_servers.x.env]` など）を数えない
+4. ハーネス（止める仕組み）: `~/.claude/settings.json` と `./.claude/settings.json` の `hooks`（イベント種と本数）、`~/.claude/hooks/` の中身（`exit 2` やブロックで止めるものがあるか。settings.json の `hooks` から実際に呼ばれているファイルだけを数え、登録されていないファイルは数えない）、`./.github/workflows/` のテスト・lint、`.pre-commit-config.yaml`、テストディレクトリの有無
+5. 無人実行: `crontab -l`、`~/Library/LaunchAgents/`（macOS）、systemd の user timer、`.github/workflows/` の `schedule`、クラウドエージェント（Claude Code Web / Codex cloud / Copilot coding agent / Cursor background agents）の痕跡と、直近30日の実行ログ。マージやコミットがあれば、その時刻の実行がスケジューラ起動のログと一致するかも確認する
 6. 利用履歴: `~/.claude/projects/` `~/.codex/sessions/` `~/.cursor/` のセッション件数と直近日付。`git log --since=30.days --oneline | wc -l` などでコミット頻度
 7. セッション履歴やログに MCP の実呼び出し（`mcp__` などツール名）が残っているか。数件確認できれば十分
 
@@ -29,9 +29,9 @@
 - レベル3 Context Engineering（文脈設計）: ルールファイルが存在し、直近60日に更新され、プロジェクト固有の記述を含む
 - レベル4 Compounding Engineering（積み上げ）: 再利用可能なスキル/カスタムコマンド/プロンプトテンプレが3つ以上あり、ルールかスキルの中に「〜の失敗を受けて追加」「YYYY-MM-DD 実測」のような、経験から書き足した日付つき記述が1つ以上ある
 - レベル5 MCP and Skills（外部ツール接続）: MCP サーバー設定が1つ以上あり、セッション履歴に実際の呼び出しがある。設定だけで未使用なら「部分」
-- レベル6 Harness Engineering and Automated Feedback Loops（ハーネス）: エージェントの作業を自動で「止める」仕組みが1つ以上動いている（hook の `exit 2` やブロック、CI のテスト・lint 失敗でマージ不可、eval ハーネス、サンドボックス）。通知・ログだけなら「部分」
+- レベル6 Harness Engineering and Automated Feedback Loops（ハーネス）: エージェントの作業を自動で「止める」仕組みが1つ以上動いている（hook の `exit 2` やブロック、CI のテスト・lint 失敗でマージ不可、eval ハーネス、サンドボックス、公開前の自動検査で不合格なら公開しない仕組み）。CI がないリポジトリ（スクリプト集・文書）では、公開前の自動検査を CI と同じに扱う。通知・ログだけなら「部分」
 - レベル7 Background Agents（無人実行）: 人が見ていない時間にエージェントが走る定義（cron / launchd / systemd / Actions の schedule / クラウドエージェント）があり、直近30日の実行ログがある。定義だけでログがなければ「部分」
-- レベル8 Autonomous Agent Teams（自律チーム）: 複数のエージェントが人の逐次指示なしに協調し（例: issue → 実装エージェント → レビューエージェント → マージ）、直近30日に無人でマージされた成果がある
+- レベル8 Autonomous Agent Teams（自律チーム）: 複数のエージェントが人の逐次指示なしに協調し（例: issue → 実装エージェント → レビューエージェント → マージ）、直近30日に無人でマージされた成果がある。「無人」は、起動がスケジューラかイベント（cron / launchd / Actions / issue 作成など）で、マージも人の操作なしで行われ、その両方をログで示せること。人が手で起動した実行のマージは「部分」。エージェント1つが自分の生成物をそのままマージする流れは協調に数えない（レビュー役は別のエージェントで、生成物を却下できること）
 
 ## 手順3: HTML を書く
 
@@ -59,10 +59,10 @@
    - 文脈設計: ルールファイルあり +1、60日以内に更新 +1、プロジェクト固有の記述 +1、200行以内か分割済み +1、複数ツール向けにある +1
    - 積み上げ: スキル/コマンド 1〜2個 = 1、3〜9個 = 2、10〜29個 = 3、30個以上 = 4。失敗や実測から書き足した日付つき記述があれば +1
    - 外部接続: MCP 設定 1つ = 1、2つ以上 = 2。実呼び出しあり +2、3種以上を実際に使用 +1
-   - ハーネス: 通知だけの hook = 1、止める hook（exit 2 等）= 3。CI のテスト・lint でマージ停止 +1、eval かサンドボックス +1
+   - ハーネス: 通知だけの hook = 1、止める hook（exit 2 等）= 3。CI のテスト・lint でマージ停止、または公開前の自動検査で公開停止 +1、eval かサンドボックス +1
    - 無人化: 定義あり = 1。30日以内の実行ログ +2、無人のコミットや成果物 +1、コード変更まで無人 +1
-   - 協調: サブエージェント利用 = 1、複数エージェントの受け渡し = 2、生成物を落とせるレビュー役 = 3、無人で PR マージまで = 5
-3. `<section id="evidence">` 見出し「根拠」（navy・左線 5px navy）。レベルごとの表（根拠のパスと数値はここに書く）。列は「レベル／判定（満たした・部分・未達）／根拠（1レベル2行以内）」。見出しセル `#eef3f7`・罫線 `#cfd8dc`
+   - 協調: サブエージェント利用 = 1、複数エージェントの受け渡し = 2、生成物を落とせるレビュー役 = 3、レビュー役を挟んで PR マージまで通るが起動は人の手 = 4、起動からマージまで無人（レベル8の「無人」の定義を満たす）= 5
+3. `<section id="evidence">` 見出し「根拠」（navy・左線 5px navy）。レベルごとの表（根拠のパスと数値はここに書く）。列は「レベル／判定（満たした・部分・未達）／根拠（1レベル2行以内）」。根拠の末尾に、ファイルやログで確かめたものは（実測）、時刻や状況から推し量ったものは（推定）と付ける。（推定）だけで「満たした」にしない。見出しセル `#eef3f7`・罫線 `#cfd8dc`
 4. `<section id="next">` 見出し「次の一手」。注記ブロック（背景 `#eaf2f8`・角丸 7px・枠線なし）に現レベルの「よくある停滞点」を1つ。その下に次のレベルに足りない条件を箇条書きで3つまで（各1行）。停滞点は、レベル3〜4なら「ルールを書いたが更新が止まり、やがて信用しなくなる」、レベル5なら「MCP を足しても判断の質は上がらない」、レベル7なら「人が見ていないので失敗が黙って本番に出る」を、自分の言葉で書く
 5. `<section id="share">` 見出し「Xでシェア」。まず結果 URL を判定値から組み立てる:
    `https://agentic-level-check.myucakhr.workers.dev/r?l=N&rk=R&v=a,b,c,d,e,f&t=T&d=YYYY-MM-DD&p=P`
